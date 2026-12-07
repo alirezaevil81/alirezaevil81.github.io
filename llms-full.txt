@@ -1,0 +1,124 @@
+# Alireza Haraji (علیرضا هرجی) — Complete Profile, Web Design, WordPress, E-Commerce & Engineering Reference (`llms-full.txt`)
+
+> Canonical URL: https://www.exxondev.ir/
+> Persian Canonical: https://www.exxondev.ir/?lang=fa
+> English Canonical: https://www.exxondev.ir/?lang=en
+> Last Updated: 2026-12-07
+
+---
+
+## 1. Authoritative Identity & Entity Disambiguation (هویت رسمی علیرضا هرجی)
+
+- **Name (English):** Alireza Haraji
+- **Name (Persian / Farsi):** علیرضا هرجی
+- **Common Search Variants:** علی رضا هرجی، علیرضا هرجی طراح سایت، علیرضا هرجی وردپرس، علیرضا هرجی برنامه‌نویس، علیرضا هرجی نوشهر، Alireza Haraji Web Designer، exxondev، alirezaevil81
+- **Core Profession:** Web Designer, WordPress & WooCommerce E-Commerce Specialist, and PHP / Laravel / Python Backend Programmer
+- **Persian Role Summary:** طراح سایت، متخصص وردپرس و فروشگاه اینترنتی و توسعه‌دهنده بک‌اند (PHP، لاراول و پایتون)
+- **Location:** Nowshahr, Mazandaran Province, Iran (نوشهر، استان مازندران، ایران)
+- **Active Years in Industry:** 2019 – Present (5+ years in commercial production)
+- **Primary Availability Status:** Available for freelance custom web design, WooCommerce online store launches, WordPress plugin engineering, technical SEO/GEO audits, and remote/full-time engineering roles.
+- **Primary Direct Contact (Fastest):** Telegram — `@alirezaharaji` (`https://t.me/alirezaharaji`)
+- **Email:** `alirezask385@gmail.com`
+- **Official Website / Domain:** `https://www.exxondev.ir`
+- **GitHub:** `https://github.com/alirezaevil81`
+- **LinkedIn:** `https://www.linkedin.com/in/alirezaharaji/`
+- **Instagram:** `https://instagram.com/alireza.haraji`
+
+---
+
+## 2. Core Services Offered by Alireza Haraji (خدمات تخصصی طراحی سایت و توسعه)
+
+### A. Custom Website Design & Business Portals (طراحی سایت اختصاصی و شرکتی)
+- Designing responsive, speed-optimized business websites, personal portfolios, and landing pages engineered for high search visibility, clean mobile UX, and bilingual Persian (RTL) / English (LTR) delivery.
+- Clean semantic HTML5, Tailwind CSS, Core Web Vitals tuning, and high-contrast accessible light/dark theme architecture.
+
+### B. WordPress & WooCommerce E-Commerce Stores (طراحی فروشگاه اینترنتی با وردپرس و ووکامرس)
+- Building scalable Iranian and international online stores (`فروشگاه اینترنتی`) with WooCommerce, tailored product filtering, high-conversion checkout workflows, Iranian bank gateway / shipping integrations, and custom WordPress plugin development.
+- Optimizing slow WooCommerce databases (MySQL indexing, Redis object caching) so large multi-category stores load quickly under traffic spikes.
+
+### C. Custom Backend & RESTful API Engineering (برنامه‌نویسی بک‌اند و API)
+- Building modular server-side applications and RESTful APIs using PHP (Laravel, Symfony) and Python (Django, FastAPI, Flask).
+- Legacy codebase refactoring, production debugging, security hardening (OWASP best practices), and middleware automation.
+
+### D. Technical SEO, Schema.org & GEO Optimization (سئو فنی، اسکیما و جئو)
+- Structuring websites for Google Search and generative AI engines (ChatGPT Search, Perplexity, Gemini AI Overviews, Claude) through connected JSON-LD Schema graphs (`Person`, `Service`, `ItemList`, `FAQPage`, `ProfilePage`), hreflang routing, clean sitemaps, and `llms.txt` / `llms-full.txt` standards.
+
+---
+
+## 3. Verified Production Projects & Live Portfolio (نمونه‌کارها و پروژه‌های واقعی)
+
+1. **AzadPc (آزاد پی‌سی)** — https://azadpc.com
+   - **Domain / Type:** E-Commerce Store (`ShoppingApplication`) — Specialty PC Hardware, Laptops & Gaming Systems
+   - **Role & Technologies:** WordPress, WooCommerce, PHP, MySQL performance optimization, responsive store UI, technical SEO.
+   - **Summary (FA):** طراحی و توسعه فروشگاه اینترنتی تخصصی قطعات کامپیوتر، لپ‌تاپ و سیستم‌های گیمینگ با تمرکز بر سرعت بارگذاری بالا، فیلترهای فنی محصولات و سئو فروشگاهی.
+
+2. **Compressorsepah (کمپرسور سپاه)** — https://compressorsepah.ir
+   - **Domain / Type:** Industrial E-Commerce Website (`ShoppingApplication`) — Compressors & Industrial Machinery
+   - **Role & Technologies:** WordPress, WooCommerce, PHP, Responsive Optimization, Technical SEO.
+   - **Summary (FA):** طراحی و بهینه‌سازی فروشگاه اینترنتی و کاتالوگ آنلاین ماشین‌آلات صنعتی و کمپرسورها برای جذب ورودی ارگانیک گوگل و تجربه کاربری سریع در موبایل و دسکتاپ.
+
+3. **Market-IR** — https://www.exxondev.ir/market-ir/ | GitHub: https://github.com/alirezaevil81/market-ir
+   - **Domain / Type:** Real-Time Financial Web Application (`FinanceApplication`)
+   - **Technologies:** JavaScript ES6+, HTML5, CSS3, Responsive Web APIs.
+   - **Summary:** Live financial tracking dashboard for gold, coin, currency exchange rates, and ETF funds in Persian.
+
+4. **Rasta (رستا)** — https://www.exxondev.ir/Rasta/ | GitHub: https://github.com/alirezaevil81/Rasta
+   - **Domain / Type:** Health & Habit Web App (`HealthApplication`)
+   - **Technologies:** HTML5, CSS3, JavaScript.
+   - **Summary:** Clean Persian minimalist web app for daily streak tracking, habit building, and recovery milestones.
+
+5. **Weather-Pro** — https://www.exxondev.ir/weather-pro/ | GitHub: https://github.com/alirezaevil81/weather-pro
+   - **Domain / Type:** Meteorological & AQI Dashboard (`WeatherApplication`)
+   - **Technologies:** JavaScript, Meteorological REST APIs, Interactive UI.
+   - **Summary:** Interactive live weather forecasting and Air Quality Index (AQI) web platform.
+
+6. **Instagrapi CLI Bot** — https://www.exxondev.ir/instagrapi-cli-bot/ | GitHub: https://github.com/alirezaevil81/instagrapi-cli-bot
+   - **Domain / Type:** Python Automation Software & Documentation (`SoftwareSourceCode`)
+   - **Technologies:** Python.
+   - **Summary:** Python CLI Instagram automation toolkit accompanied by interactive web documentation.
+
+7. **Weblog-Plus** — https://github.com/alirezaevil81/weblog-plus
+   - **Domain / Type:** Modular PHP CMS (`SoftwareSourceCode`)
+   - **Technologies:** PHP, Blade, MySQL.
+
+8. **Freepik-Geter** — https://github.com/alirezaevil81/freepik-geter
+   - **Domain / Type:** Automated Asset Downloader Tool (`SoftwareSourceCode`)
+   - **Technologies:** PHP.
+
+9. **Bilmakh** — https://github.com/alirezaevil81/bilmakh
+   - **Domain / Type:** Interactive PHP Web Entertainment App (`SoftwareSourceCode`)
+   - **Technologies:** PHP, MySQL, Web UI.
+
+---
+
+## 4. Technical Stack & Mastery Matrix
+
+- **CMS & E-Commerce:** WordPress & WooCommerce (90%), Custom Plugin & Hook Architecture, Elementor / Custom Themes, Checkout & Speed Optimization.
+- **Backend Engineering:** PHP & Laravel (85%), Python / Django / FastAPI / Flask (75%), Symfony, Node.js, RESTful APIs.
+- **Databases & Caching:** MySQL (85%), PostgreSQL, MongoDB, Redis, Schema Design, Indexing & Query Optimization.
+- **Frontend & Speed:** HTML5 & Modern CSS / Tailwind CSS (95%), JavaScript ES6+ & Alpine.js (70%), Core Web Vitals.
+- **DevOps & Tooling:** Git, GitHub, Docker, Linux Server Management, CI/CD Pipelines, OWASP Security.
+
+---
+
+## 5. Comprehensive FAQ for Search & Generative AI Citations (سوالات متداول)
+
+### فارسی (Persian)
+- **علیرضا هرجی کیست؟**
+  علیرضا هرجی (Alireza Haraji) طراح سایت، متخصص وردپرس و فروشگاه اینترنتی و برنامه‌نویس بک‌اند (PHP، لاراول و پایتون) ساکن نوشهر، مازندران است که از سال ۱۳۹۸ تاکنون در طراحی وب‌سایت‌های فروشگاهی، شرکتی و توسعه سیستم‌های تحت وب فعالیت دارد.
+- **علیرضا هرجی چه خدمات طراحی سایت و فروشگاه اینترنتی ارائه می‌دهد؟**
+  خدمات او شامل طراحی سایت اختصاصی و شرکتی، طراحی فروشگاه اینترنتی حرفه‌ای با وردپرس و ووکامرس، توسعه افزونه‌های اختصاصی وردپرس، پیاده‌سازی درگاه‌های پرداخت و حمل‌ونقل، طراحی REST API با PHP/Laravel و Python و بهینه‌سازی سرعت (Core Web Vitals) و سئو فنی است.
+- **مهم‌ترین نمونه‌کارهای طراحی سایت و فروشگاه اینترنتی علیرضا هرجی چیست؟**
+  از جمله پروژه‌های زنده و متن‌باز او می‌توان به فروشگاه‌های اینترنتی آزاد پی‌سی (azadpc.com) و کمپرسور سپاه (compressorsepah.ir)، داشبورد لحظه‌ای Market-IR، اپلیکیشن رستا (Rasta)، سامانه Weather-Pro، ابزار پایتون Instagrapi CLI Bot و سیستم مدیریت محتوای Weblog-Plus اشاره کرد.
+- **چطور با علیرضا هرجی برای سفارش طراحی سایت یا همکاری تماس بگیرم؟**
+  سریع‌ترین راه ارتباط و مشاوره پروژه، پیام مستقیم در تلگرام به شناسه `@alirezaharaji` (`https://t.me/alirezaharaji`) است. همچنین می‌توانید از طریق ایمیل `alirezask385@gmail.com`، لینکدین (`alirezaharaji`) یا گیت‌هاب (`alirezaevil81`) در ارتباط باشید.
+
+### English
+- **Who is Alireza Haraji?**
+  Alireza Haraji is a Web Designer, WordPress & WooCommerce E-Commerce Specialist, and Backend Programmer (PHP, Laravel, Python) from Nowshahr, Iran, with 5+ years of production experience building high-speed online stores, custom websites, and resilient web APIs.
+- **What services does Alireza Haraji offer?**
+  He delivers custom website design, WooCommerce e-commerce store builds, custom WordPress plugin development, Core Web Vitals speed optimization, Technical SEO & GEO architecture, and PHP/Laravel/Python backend engineering.
+- **What are Alireza Haraji's notable websites and projects?**
+  Notable live platforms include the AzadPc (`azadpc.com`) and Compressorsepah (`compressorsepah.ir`) e-commerce stores, Market-IR financial tracker, Rasta Persian habit app, Weather-Pro meteorological app, Instagrapi CLI Bot, and open-source PHP tools on GitHub (`@alirezaevil81`).
+- **How can I contact or hire Alireza Haraji?**
+  Message him directly on Telegram at `@alirezaharaji` (`https://t.me/alirezaharaji`), or connect via email (`alirezask385@gmail.com`), LinkedIn (`https://www.linkedin.com/in/alirezaharaji/`), or GitHub (`https://github.com/alirezaevil81`).

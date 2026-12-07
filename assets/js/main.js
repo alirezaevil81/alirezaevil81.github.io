@@ -1,9 +1,6 @@
 const resolveAssetBase = () => {
     try {
-        if (window.location.protocol === 'file:') {
-            return /^\/.*\/(fa|en)(\/|$)/i.test(window.location.pathname) ? '../' : '';
-        }
-        return '/';
+        return window.location.protocol === 'file:' ? '' : '/';
     } catch (e) {
         return '/';
     }
@@ -16,12 +13,6 @@ const resolveInitialLang = () => {
         const params = new URLSearchParams(window.location.search);
         const queryLang = params.get('lang');
         if (queryLang === 'fa' || queryLang === 'en') return queryLang;
-    } catch (e) {}
-
-    try {
-        const path = window.location.pathname.toLowerCase();
-        if (path === '/fa' || path.startsWith('/fa/')) return 'fa';
-        if (path === '/en' || path.startsWith('/en/')) return 'en';
     } catch (e) {}
 
     try {
@@ -45,7 +36,7 @@ const resolveInitialLang = () => {
 
 const registerPortfolioApp = () => {
     if (typeof Alpine === 'undefined' || !Alpine.data) return;
-    // ثبت کامپوننت اصلی رزومه
+
     Alpine.data('portfolioApp', () => ({
         isMobileMenuOpen: false,
         showScrollTop: false,
@@ -54,9 +45,9 @@ const registerPortfolioApp = () => {
         user: {
             login: 'alirezaevil81',
             name: 'Alireza Haraji',
-            avatar_url: 'https://avatars.githubusercontent.com/u/60322583?v=4',
-            bio: 'PHP & laravel Developer.',
-            location: 'Iran , Mazandaran',
+            avatar_url: ASSET_BASE + 'assets/img/avatar.webp',
+            bio: 'PHP & Laravel Developer.',
+            location: 'Iran, Mazandaran',
             blog: 'www.exxondev.ir',
             email: null,
             html_url: 'https://github.com/alirezaevil81',
@@ -80,17 +71,25 @@ const registerPortfolioApp = () => {
             return (this.user && this.user.email) ? this.user.email : 'alirezask385@gmail.com';
         },
 
+        get telegramUrl() {
+            const found = (this.socialAccounts || []).find(
+                (s) => s.provider === 'telegram' || (s.url && s.url.toLowerCase().includes('t.me'))
+            );
+            return found ? found.url : 'https://t.me/alirezaharaji';
+        },
+
         get userLocation() {
             if (this.lang === 'fa') {
                 if (this.user?.location) {
                     return this.user.location
                         .replace(/Iran/gi, 'ایران')
                         .replace(/Mazandaran/gi, 'مازندران')
+                        .replace(/Nowshahr/gi, 'نوشهر')
                         .replace(/\s*,\s*/g, '، ');
                 }
-                return 'ایران، مازندران';
+                return 'ایران، مازندران، نوشهر';
             }
-            return this.user?.location || 'Iran, Mazandaran';
+            return this.user?.location || 'Nowshahr, Mazandaran, Iran';
         },
 
         get userBlogUrl() {
@@ -117,21 +116,21 @@ const registerPortfolioApp = () => {
                 provider: 'telegram',
                 url: 'https://t.me/alirezaharaji',
                 title: 'Telegram',
-                icon: 'fa-brands fa-telegram',
+                iconId: 'icon-telegram',
                 hoverClass: 'hover:bg-[#229ED9] hover:border-[#229ED9] hover:text-white'
             },
             {
                 provider: 'linkedin',
                 url: 'https://www.linkedin.com/in/alirezaharaji/',
                 title: 'LinkedIn',
-                icon: 'fa-brands fa-linkedin',
+                iconId: 'icon-linkedin',
                 hoverClass: 'hover:bg-[#0A66C2] hover:border-[#0A66C2] hover:text-white'
             },
             {
                 provider: 'instagram',
                 url: 'https://instagram.com/alireza.haraji',
                 title: 'Instagram',
-                icon: 'fa-brands fa-instagram',
+                iconId: 'icon-instagram',
                 hoverClass: 'hover:bg-[#E4405F] hover:border-[#E4405F] hover:text-white'
             }
         ],
@@ -143,60 +142,45 @@ const registerPortfolioApp = () => {
             if (lowerProv === 'telegram' || lowerUrl.includes('t.me') || lowerUrl.includes('telegram.me')) {
                 return {
                     title: 'Telegram',
-                    icon: 'fa-brands fa-telegram',
+                    iconId: 'icon-telegram',
                     hoverClass: 'hover:bg-[#229ED9] hover:border-[#229ED9] hover:text-white'
                 };
             }
             if (lowerProv === 'linkedin' || lowerUrl.includes('linkedin.com')) {
                 return {
                     title: 'LinkedIn',
-                    icon: 'fa-brands fa-linkedin',
+                    iconId: 'icon-linkedin',
                     hoverClass: 'hover:bg-[#0A66C2] hover:border-[#0A66C2] hover:text-white'
                 };
             }
             if (lowerProv === 'instagram' || lowerUrl.includes('instagram.com')) {
                 return {
                     title: 'Instagram',
-                    icon: 'fa-brands fa-instagram',
+                    iconId: 'icon-instagram',
                     hoverClass: 'hover:bg-[#E4405F] hover:border-[#E4405F] hover:text-white'
                 };
             }
             if (lowerProv === 'twitter' || lowerProv === 'x' || lowerUrl.includes('twitter.com') || lowerUrl.includes('x.com')) {
                 return {
                     title: 'X (Twitter)',
-                    icon: 'fa-brands fa-x-twitter',
-                    hoverClass: 'hover:bg-black hover:border-black hover:text-white'
+                    iconId: 'icon-x',
+                    hoverClass: 'hover:bg-slate-900 hover:border-slate-900 hover:text-white'
                 };
             }
             if (lowerProv === 'youtube' || lowerUrl.includes('youtube.com')) {
                 return {
                     title: 'YouTube',
-                    icon: 'fa-brands fa-youtube',
+                    iconId: 'icon-youtube',
                     hoverClass: 'hover:bg-[#FF0000] hover:border-[#FF0000] hover:text-white'
-                };
-            }
-            if (lowerProv === 'reddit' || lowerUrl.includes('reddit.com')) {
-                return {
-                    title: 'Reddit',
-                    icon: 'fa-brands fa-reddit-alien',
-                    hoverClass: 'hover:bg-[#FF4500] hover:border-[#FF4500] hover:text-white'
-                };
-            }
-            if (lowerProv === 'facebook' || lowerUrl.includes('facebook.com')) {
-                return {
-                    title: 'Facebook',
-                    icon: 'fa-brands fa-facebook-f',
-                    hoverClass: 'hover:bg-[#1877F2] hover:border-[#1877F2] hover:text-white'
                 };
             }
             return {
                 title: provider || 'Social Link',
-                icon: 'fa-solid fa-link',
+                iconId: 'icon-link',
                 hoverClass: 'hover:bg-blue-600 hover:border-blue-600 hover:text-white'
             };
         },
 
-        // Language State (fa | en) - Resolved from ?lang= -> /fa|/en -> saved preference -> browser language
         lang: resolveInitialLang(),
 
         setLang(newLang, updateUrl = true) {
@@ -230,17 +214,20 @@ const registerPortfolioApp = () => {
             document.documentElement.lang = this.lang;
             document.documentElement.dir = isFa ? 'rtl' : 'ltr';
 
-            const langBtnText = document.getElementById('lang-btn-text');
-            if (langBtnText) {
-                langBtnText.textContent = isFa ? 'FA' : 'EN';
+            const langToggleBtn = document.getElementById('lang-toggle-btn');
+            if (langToggleBtn) {
+                langToggleBtn.setAttribute(
+                    'aria-label',
+                    isFa ? 'تغییر زبان به انگلیسی (Switch to English)' : 'تغییر زبان به فارسی (Switch to Persian)'
+                );
             }
 
             const titleText = isFa
-                ? 'علیرضا هرجی | برنامه‌نویس و توسعه‌دهنده بک‌اند و وب (Alireza Haraji)'
-                : 'Alireza Haraji | Backend & Web Programmer (PHP, Laravel, Python)';
+                ? 'علیرضا هرجی | طراحی سایت، وردپرس، فروشگاه اینترنتی و بک‌اند'
+                : 'Alireza Haraji | Web Design, WordPress & Backend Developer';
             const descText = isFa
-                ? 'وب‌سایت و رزومه رسمی علیرضا هرجی، برنامه‌نویس و توسعه‌دهنده بک‌اند (PHP، لاراول، پایتون، وردپرس) و معمار API. مشاهده نمونه‌کارهای زنده، سوابق و راه‌های ارتباطی.'
-                : 'Official portfolio and resume of Alireza Haraji (علیرضا هرجی), Backend & Web Programmer specializing in PHP, Laravel, Python, WordPress, REST APIs, and scalable web architecture.';
+                ? 'علیرضا هرجی، طراح سایت، متخصص وردپرس و فروشگاه اینترنتی (ووکامرس) و برنامه‌نویس بک‌اند PHP و پایتون. مشاهده نمونه‌کارهای زنده و گفتگو در تلگرام.'
+                : 'Alireza Haraji (علیرضا هرجی) — Web Designer, WordPress & WooCommerce E-Commerce Specialist, and PHP/Laravel/Python Backend Developer. Explore live works.';
 
             document.title = titleText;
 
@@ -252,19 +239,14 @@ const registerPortfolioApp = () => {
             setMeta('meta[property="og:title"]', 'content', titleText);
             setMeta('meta[property="og:description"]', 'content', descText);
             setMeta('meta[property="og:locale"]', 'content', isFa ? 'fa_IR' : 'en_US');
+            setMeta('meta[property="og:locale:alternate"]', 'content', isFa ? 'en_US' : 'fa_IR');
             setMeta('meta[name="twitter:title"]', 'content', titleText);
             setMeta('meta[name="twitter:description"]', 'content', descText);
 
             try {
-                const path = window.location.pathname.toLowerCase();
-                let canonicalUrl = isFa ? 'https://www.exxondev.ir/fa/' : 'https://www.exxondev.ir/en/';
-                if (path === '/' || path === '/index.html') {
-                    const params = new URLSearchParams(window.location.search);
-                    const qLang = params.get('lang');
-                    if (qLang === 'fa' || qLang === 'en') {
-                        canonicalUrl = `https://www.exxondev.ir/?lang=${qLang}`;
-                    }
-                }
+                const canonicalUrl = isFa
+                    ? 'https://www.exxondev.ir/?lang=fa'
+                    : 'https://www.exxondev.ir/?lang=en';
                 setMeta('link[rel="canonical"]', 'href', canonicalUrl);
                 setMeta('meta[property="og:url"]', 'content', canonicalUrl);
             } catch (e) {}
@@ -312,56 +294,58 @@ const registerPortfolioApp = () => {
                 nav: {
                     home: 'خانه',
                     about: 'درباره من',
-                    skills: 'مهارت‌ها و استک',
-                    resume: 'سوابق و تجربیات',
+                    skills: 'مهارت‌ها',
+                    resume: 'سوابق',
                     portfolio: 'نمونه‌کارها',
-                    faq: 'سوالات متداول',
-                    ready: 'آماده همکاری',
-                    role: 'برنامه‌نویس و توسعه‌دهنده بک‌اند',
-                    github: 'پروفایل گیت‌هاب',
+                    faq: 'سوالات',
+                    hireCta: 'تلگرام · همکاری',
+                    role: 'طراح سایت، متخصص وردپرس و برنامه‌نویس بک‌اند',
+                    github: 'گیت‌هاب',
                     email: 'ارسال ایمیل',
-                    website: 'وب‌سایت شخصی',
+                    website: 'وب‌سایت',
                     quickNav: 'دسترسی سریع'
                 },
                 hero: {
-                    badge: 'آماده برای پروژه‌ها و همکاری‌های جدید',
-                    badgeAvailable: 'آماده برای پروژه‌ها و همکاری‌های جدید (Hireable)',
-                    badgeBusy: 'در حال حاضر مشغول در پروژه',
+                    kicker: 'نوشهر، مازندران · طراحی سایت، وردپرس و مهندسی بک‌اند',
+                    badgeAvailable: 'آماده همکاری در پروژه‌های جدید',
+                    badgeBusy: 'مشغول در پروژه‌های فعال',
                     prefix: 'من',
                     name: 'علیرضا هرجی',
-                    suffix: '',
-                    subtitle: 'متخصص در طراحی و پیاده‌سازی معماری‌های پایدار بک‌اند، توسعه REST APIهای پرسرعت، بهینه‌سازی دیتابیس و برنامه‌نویسی وب‌اپلیکیشن‌های مدرن.',
+                    subtitle: 'طراحی سایت اختصاصی، ساخت فروشگاه‌های اینترنتی پرسرعت با وردپرس و ووکامرس، و مهندسی بک‌اند و REST API با PHP، لاراول و پایتون.',
                     ctaPortfolio: 'مشاهده نمونه‌کارها',
-                    ctaAbout: 'درباره من',
-                    scroll: 'اسکرول به پایین'
+                    ctaTelegram: 'همکاری در تلگرام',
+                    ctaContact: 'تماس و همکاری',
+                    highlightsTitle: 'خدمات و محورهای تخصصی',
+                    telegramCta: 'سفارش طراحی سایت و مشاوره در تلگرام (@alirezaharaji)',
+                    scroll: 'اسکرول'
                 },
                 about: {
                     badge: 'بیوگرافی و هویت حرفه‌ای',
-                    title: 'درباره من',
-                    subtitle: 'توسعه‌دهنده پرانگیزه بک‌اند متعهد به مهندسی سرویس‌های پایدار، نرم‌افزارهای مقیاس‌پذیر و کدهای تمیز و قابل نگهداری.',
-                    bio: 'توسعه‌دهنده پویا و خلاق PHP و Python با تمرکز عمیق بر معماری راه‌حل‌های کارآمد سمت سرور، ساخت REST APIهای مقیاس‌پذیر، بهینه‌سازی دیتابیس‌های پرترافیک و همکاری موثر در تیم‌های چابک (Agile).',
-                    headline: 'متخصص بک‌اند · توسعه‌دهنده پایتون و PHP · معمار API',
-                    available: 'آماده همکاری (Hireable)',
+                    title: 'درباره علیرضا هرجی',
+                    subtitle: 'طراح سایت، متخصص وردپرس و فروشگاه اینترنتی متعهد به ساخت وب‌سایت‌های سریع، سئو محور و مقیاس‌پذیر.',
+                    bio: 'علیرضا هرجی طراح وب‌سایت، متخصص وردپرس و ووکامرس و توسعه‌دهنده PHP و Python است که بر طراحی فروشگاه‌های اینترنتی پرسرعت، توسعه افزونه‌های اختصاصی وردپرس، سئو فنی (Technical SEO & GEO) و ساخت REST APIهای پایدار تمرکز دارد.',
+                    headline: 'طراح سایت · متخصص وردپرس و فروشگاه اینترنتی · برنامه‌نویس بک‌اند',
+                    available: 'آماده همکاری',
                     busy: 'مشغول در پروژه',
                     emailMe: 'ارسال ایمیل',
-                    backgroundTitle: 'پیشینه و تجارب حرفه‌ای',
+                    backgroundTitle: 'پیشینه و خدمات تخصصی طراحی سایت',
                     location: 'محل سکونت',
                     locationVal: 'ایران، مازندران، نوشهر',
                     seniority: 'سطح تخصص',
-                    seniorityVal: 'توسعه‌دهنده سطح میانی بک‌اند',
+                    seniorityVal: 'طراح سایت و توسعه‌دهنده بک‌اند',
                     ageExp: 'سن و سابقه',
                     ageExpVal: 'ساله · بیش از ۵ سال تجربه',
                     website: 'وب‌سایت',
                     email: 'ایمیل',
                     workStatus: 'وضعیت کاری',
-                    workStatusAvailable: 'آماده همکاری و استخدام (Hireable)',
+                    workStatusAvailable: 'آماده پذیرش پروژه و همکاری',
                     workStatusBusy: 'مشغول در پروژه فعلی',
                     githubMetrics: 'شاخص‌های زنده گیت‌هاب',
                     liveSync: 'همگام‌سازی زنده',
                     followers: 'دنبال‌کنندگان',
                     following: 'دنبال‌شوندگان',
                     publicRepos: 'مخازن عمومی',
-                    publicGists: 'گیست‌های عمومی'
+                    publicGists: 'گیست‌ها'
                 },
                 skills: {
                     badge: 'توانمندی‌ها و استک فنی',
@@ -407,107 +391,110 @@ const registerPortfolioApp = () => {
                     skillsLabel: 'مهارت‌ها:'
                 },
                 portfolio: {
+                    badge: 'پروژه‌ها و نمونه‌کارها',
                     title: 'نمونه‌کارها و پروژه‌ها',
-                    subtitle: 'ویترینی از پروژه‌های اخیر، تلفیقی از کدهای تمیز و طراحی کارآمد.',
+                    subtitle: 'ویترینی از پروژه‌های اخیر و سامانه‌های زنده؛ تلفیقی از معماری تمیز، کارایی بالا و طراحی مدرن.',
                     filterLabel: 'فیلتر بر اساس دسته‌بندی',
                     all: 'همه پروژه‌ها',
-                    allProjects: 'همه پروژه‌ها',
                     visitWebsite: 'مشاهده وب‌سایت',
-                    viewProject: 'مشاهده پروژه',
+                    viewProject: 'بررسی پروژه',
                     liveWebsite: 'وب‌سایت زنده',
-                    loadingImg: 'در حال بارگذاری تصویر...',
-                    loadingPreview: 'در حال آماده‌سازی پیش‌نمایش...',
-                    explore: 'مشاهده',
+                    liveModeLabel: 'پیش‌نمایش زنده',
+                    snapshotModeLabel: 'تصویر',
+                    loadingLiveSite: 'در حال بارگذاری سایت زنده...',
+                    loadingPreview: 'در حال بارگذاری تصویر...',
+                    explore: 'جزئیات',
                     emptyState: 'هیچ پروژه‌ای در این دسته‌بندی یافت نشد.',
-                    noProjects: 'هیچ پروژه‌ای در این دسته‌بندی یافت نشد.',
                     showAll: 'نمایش همه پروژه‌ها',
-                    quickPreview: 'پیش‌نمایش وب‌سایت',
                     preview: 'پیش‌نمایش',
-                    previewTitle: 'پیش‌نمایش پروژه و وب‌سایت',
-                    openNewTab: 'مشاهده زنده در تب جدید',
-                    copyLink: 'کپی آدرس سایت',
+                    openNewTab: 'باز کردن در تب جدید',
+                    copyLink: 'کپی لینک',
                     copied: 'کپی شد!',
                     deviceDesktop: 'دسکتاپ',
                     deviceTablet: 'تبلت',
                     deviceMobile: 'موبایل',
-                    snapshotView: 'اسکرین‌شات باکیفیت',
-                    liveFrameView: 'تست فریم تعاملی (iFrame)',
-                    iframeNotice: 'به دلیل پروتکل‌های امنیتی وب‌سایت مقصد (مانند X-Frame-Options)، ممکن است برخی سایت‌ها درون فریم باز نشوند. برای دسترسی کامل و روان، روی «مشاهده زنده در تب جدید» کلیک کنید.',
-                    closeModal: 'بستن پیش‌نمایش',
-                    techDetails: 'دسته‌بندی و پلتفرم:',
-                    openRepo: 'مشاهده سورس در گیت‌هاب'
+                    snapshotView: 'نمای تصویری سریع',
+                    liveFrameView: 'پیش‌نمایش زنده تعاملی',
+                    loadLiveFrame: 'اجرای پیش‌نمایش زنده سایت',
+                    iframeNotice: 'برخی وب‌سایت‌ها به دلیل سیاست‌های امنیتی مرورگر (X-Frame-Options) اجازه نمایش درون فریم را نمی‌دهند؛ در این حالت می‌توانید از تب جدید استفاده کنید.',
+                    closeModal: 'بستن پنجره',
+                    openRepo: 'مشاهده سورس گیت‌هاب'
                 },
                 faq: {
-                    badge: 'پرسش‌های متداول',
-                    title: 'سوالات رایج درباره خدمات و همکاری',
-                    subtitle: 'پاسخ‌های کوتاه و دقیق درباره تخصص‌های برنامه‌نویسی، معماری بک‌اند و نحوه شروع همکاری با علیرضا هرجی.'
+                    badge: 'پرسش‌های متداول سئو و خدمات',
+                    title: 'سوالات رایج درباره طراحی سایت، وردپرس و همکاری',
+                    subtitle: 'پاسخ‌های شفاف درباره خدمات طراحی سایت، فروشگاه اینترنتی با ووکامرس، بهینه‌سازی سئو و نحوه همکاری با علیرضا هرجی.'
                 },
                 footer: {
-                    badge: 'آماده برای فرصت‌های جدید',
-                    ctaTitle: 'پروژه یا چالشی در حوزه مهندسی نرم‌افزار دارید؟',
-                    ctaSub: 'بیایید برای ساخت معماری‌های پایدار بک‌اند، APIهای پرسرعت یا پلتفرم‌های سفارشی وب همکاری کنیم.',
-                    readyTitle: 'پروژه یا چالشی در حوزه مهندسی نرم‌افزار دارید؟',
-                    readySubtitle: 'بیایید برای ساخت معماری‌های پایدار بک‌اند، APIهای پرسرعت یا پلتفرم‌های سفارشی وب همکاری کنیم.',
-                    getInTouch: 'ارتباط با من',
+                    badge: 'آماده برای پروژه‌های طراحی سایت و توسعه وب',
+                    ctaTitle: 'قصد راه‌اندازی سایت، فروشگاه اینترنتی یا پروژه نرم‌افزاری دارید؟',
+                    ctaSub: 'برای طراحی سایت اختصاصی، توسعه فروشگاه وردپرس و ووکامرس یا مهندسی بک‌اند و سئو فنی در تلگرام پیام دهید.',
+                    getInTouch: 'گفتگو در تلگرام',
+                    emailBtn: 'ارسال ایمیل',
                     githubProfile: 'پروفایل گیت‌هاب',
-                    role: 'برنامه‌نویس و توسعه‌دهنده بک‌اند',
-                    bio: 'متمرکز بر توسعه سیستم‌های مقیاس‌پذیر بک‌اند با PHP و Python، میکروسرویس‌های تمیز، بهینه‌سازی دیتابیس و راه‌حل‌های پایدار وب.',
+                    role: 'طراح سایت، متخصص وردپرس و برنامه‌نویس بک‌اند',
+                    bio: 'طراح وب‌سایت، متخصص وردپرس و فروشگاه‌های اینترنتی و توسعه‌دهنده سیستم‌های مقیاس‌پذیر PHP و Python با تمرکز بر سرعت و سئو.',
                     navTitle: 'دسترسی سریع',
-                    quickNav: 'دسترسی سریع',
                     techTitle: 'استک فنی محوری',
-                    coreStack: 'استک فنی محوری',
                     rights: 'تمامی حقوق محفوظ است.',
-                    allRights: 'تمامی حقوق محفوظ است.',
                     craftedBy: 'طراحی و توسعه اختصاصی توسط علیرضا هرجی'
+                },
+                preloader: {
+                    title: 'گیت‌هاب پورتفولیو',
+                    fetching: 'در حال دریافت مخازن از گیت‌هاب...',
+                    syncing: 'همگام‌سازی پروفایل و پروژه‌ها...',
+                    ready: 'فضای کاری آماده است'
                 }
             },
             en: {
                 nav: {
                     home: 'Home',
-                    about: 'About Me',
-                    skills: 'Skills & Stack',
+                    about: 'About',
+                    skills: 'Skills',
                     resume: 'Experience',
-                    portfolio: 'Portfolio',
+                    portfolio: 'Projects',
                     faq: 'FAQ',
-                    ready: 'Available for work',
-                    role: 'Backend & Web Programmer',
-                    github: 'GitHub Profile',
-                    email: 'Send Email',
-                    website: 'Personal Website',
+                    hireCta: 'Hire via Telegram',
+                    role: 'Web Designer, WordPress & Backend Developer',
+                    github: 'GitHub',
+                    email: 'Email',
+                    website: 'Website',
                     quickNav: 'Quick Navigation'
                 },
                 hero: {
-                    badge: 'Available for New Projects & Collaborations',
-                    badgeAvailable: 'Available for New Projects & Hire',
-                    badgeBusy: 'Currently Engaged in Projects',
-                    prefix: "Hi, I'm a",
+                    kicker: 'Nowshahr, Iran · Web Design, WordPress & Backend Engineering',
+                    badgeAvailable: 'Available for New Projects',
+                    badgeBusy: 'Currently Engaged',
+                    prefix: "I'm a",
                     name: 'Alireza Haraji',
-                    suffix: '',
-                    subtitle: 'Specializing in robust backend architectures, high-performance APIs, database optimization, and modern web application development.',
-                    ctaPortfolio: 'Explore My Work',
-                    ctaAbout: 'About Me',
-                    scroll: 'Scroll Down'
+                    subtitle: 'Crafting custom websites, high-converting WordPress & WooCommerce e-commerce stores, and resilient PHP, Laravel & Python backend APIs.',
+                    ctaPortfolio: 'Explore Work',
+                    ctaTelegram: 'Chat on Telegram',
+                    ctaContact: 'Get in Touch',
+                    highlightsTitle: 'Core Web & Engineering Pillars',
+                    telegramCta: 'Message Directly on Telegram (@alirezaharaji)',
+                    scroll: 'Scroll'
                 },
                 about: {
                     badge: 'Biography & Persona',
-                    title: 'About Me',
-                    subtitle: 'Passionate Backend Engineer dedicated to architecting reliable services, scalable web apps, and clean maintainable code.',
-                    bio: 'Dynamic PHP & Python Developer with a strong focus on architecting efficient backend solutions, building scalable RESTful APIs, optimizing high-traffic databases, and collaborating effectively in modern Agile teams.',
-                    headline: 'Backend Specialist · Python & PHP Developer · API Architect',
+                    title: 'About Alireza Haraji',
+                    subtitle: 'Web Designer, WordPress & E-Commerce Specialist dedicated to fast, SEO-driven websites and maintainable backend architecture.',
+                    bio: 'Alireza Haraji is a Web Designer, WordPress & WooCommerce E-Commerce Specialist, and PHP & Python Developer focused on high-speed online stores, custom WordPress plugins, Technical SEO/GEO, and scalable REST APIs.',
+                    headline: 'Web Designer · WordPress & E-Commerce Specialist · Backend Developer',
                     available: 'Available for Hire',
                     busy: 'Currently Engaged',
                     emailMe: 'Email Me',
-                    backgroundTitle: 'Professional Background',
+                    backgroundTitle: 'Background & Web Design Expertise',
                     location: 'Location',
-                    locationVal: 'Nowshahr, Mazandaran',
-                    seniority: 'Seniority',
-                    seniorityVal: 'Mid-Level Backend Dev',
+                    locationVal: 'Nowshahr, Mazandaran, Iran',
+                    seniority: 'Specialization',
+                    seniorityVal: 'Web Design, WordPress & Backend',
                     ageExp: 'Age & Experience',
                     ageExpVal: 'Yrs Old · 5+ Yrs Exp',
                     website: 'Website',
                     email: 'Email',
                     workStatus: 'Work Status',
-                    workStatusAvailable: 'Available for Hire / Remote',
+                    workStatusAvailable: 'Available for Projects / Remote',
                     workStatusBusy: 'Currently Engaged',
                     githubMetrics: 'GitHub Real-Time Metrics',
                     liveSync: 'Live Sync',
@@ -560,58 +547,59 @@ const registerPortfolioApp = () => {
                     skillsLabel: 'Skills:'
                 },
                 portfolio: {
+                    badge: 'Selected Works',
                     title: 'Featured Works',
-                    subtitle: 'A showcase of my recent projects, blending clean code with functional design.',
+                    subtitle: 'A curated showcase of production web platforms and open-source tools combining clean engineering with modern speed.',
                     filterLabel: 'Filter by Category',
                     all: 'All Projects',
-                    allProjects: 'All Projects',
-                    visitWebsite: 'Visit Website',
-                    viewProject: 'View Project',
-                    liveWebsite: 'Live Website',
-                    loadingImg: 'Loading image...',
-                    loadingPreview: 'Preparing live preview...',
-                    explore: 'Explore',
+                    visitWebsite: 'Visit Site',
+                    viewProject: 'Inspect',
+                    liveWebsite: 'Live Site',
+                    liveModeLabel: 'Live Site',
+                    snapshotModeLabel: 'Snapshot',
+                    loadingLiveSite: 'Loading live website...',
+                    loadingPreview: 'Loading preview...',
+                    explore: 'Inspect',
                     emptyState: 'No projects found in this category.',
-                    noProjects: 'No projects found in this category.',
                     showAll: 'Show All Projects',
-                    quickPreview: 'Website Preview',
                     preview: 'Preview',
-                    previewTitle: 'Project & Website Preview',
                     openNewTab: 'Open Live in New Tab',
                     copyLink: 'Copy Link',
                     copied: 'Copied!',
                     deviceDesktop: 'Desktop',
                     deviceTablet: 'Tablet',
                     deviceMobile: 'Mobile',
-                    snapshotView: 'High-Res Snapshot',
-                    liveFrameView: 'Live Frame Test (iFrame)',
-                    iframeNotice: 'Due to browser and website security headers (e.g. X-Frame-Options), some live sites restrict iframe embedding. For the full live experience, click "Open Live in New Tab".',
+                    snapshotView: 'Fast Snapshot',
+                    liveFrameView: 'Interactive Live Frame',
+                    loadLiveFrame: 'Load Interactive Live Frame',
+                    iframeNotice: 'Some sites restrict iframe embedding via X-Frame-Options security headers. Use "Open Live in New Tab" for full access.',
                     closeModal: 'Close Preview',
-                    techDetails: 'Details & Category:',
                     openRepo: 'View Source on GitHub'
                 },
                 faq: {
                     badge: 'Frequently Asked Questions',
-                    title: 'Common Questions & Collaboration',
-                    subtitle: 'Concise answers about Alireza Haraji’s programming stack, backend architecture services, and workflow.'
+                    title: 'Web Design, WordPress & Collaboration FAQ',
+                    subtitle: 'Concise answers about Alireza Haraji’s website design services, WooCommerce stores, technical SEO/GEO, and project workflow.'
                 },
                 footer: {
-                    badge: 'Ready for New Opportunities',
-                    ctaTitle: 'Have a project or engineering challenge?',
-                    ctaSub: "Let's collaborate to build resilient backend architectures, high-performance APIs, or custom web platforms.",
-                    readyTitle: 'Have a project or engineering challenge?',
-                    readySubtitle: "Let's collaborate to build resilient backend architectures, high-performance APIs, or custom web platforms.",
-                    getInTouch: 'Get in Touch',
+                    badge: 'Ready for Web Design & Store Projects',
+                    ctaTitle: 'Planning a website, online store, or backend platform?',
+                    ctaSub: "Let's collaborate on custom web design, WordPress & WooCommerce e-commerce stores, speed tuning, and resilient APIs.",
+                    getInTouch: 'Chat on Telegram',
+                    emailBtn: 'Send Email',
                     githubProfile: 'GitHub Profile',
-                    role: 'Backend & Web Programmer',
-                    bio: 'Focused on crafting scalable PHP & Python backend systems, clean microservices, database optimizations, and robust web solutions.',
+                    role: 'Web Designer, WordPress & Backend Developer',
+                    bio: 'Crafting fast WordPress & WooCommerce e-commerce stores, custom web experiences, and scalable PHP & Python backend systems.',
                     navTitle: 'Quick Navigation',
-                    quickNav: 'Quick Navigation',
                     techTitle: 'Core Tech Stack',
-                    coreStack: 'Core Tech Stack',
                     rights: 'All rights reserved.',
-                    allRights: 'All rights reserved.',
                     craftedBy: 'Crafted exclusively by Alireza Haraji'
+                },
+                preloader: {
+                    title: 'GitHub Workspace',
+                    fetching: 'Fetching repositories from GitHub...',
+                    syncing: 'Syncing profile & live portfolio...',
+                    ready: 'Workspace Ready'
                 }
             }
         },
@@ -634,53 +622,12 @@ const registerPortfolioApp = () => {
                 localStorage.setItem('theme', validMode);
             } catch (e) {}
             this.applyTheme();
-            this.updateHeroBg();
-            this.updatePortfolioImages();
         },
 
         getIsDark() {
             if (this.theme === 'dark') return true;
             if (this.theme === 'light') return false;
             return window.matchMedia('(prefers-color-scheme: dark)').matches;
-        },
-
-        getThemeImages(type) {
-            const isDark = this.getIsDark();
-            const modeKey = isDark ? 'dark' : 'light';
-            if (this.imageAssets && this.imageAssets[modeKey] && Array.isArray(this.imageAssets[modeKey][type]) && this.imageAssets[modeKey][type].length > 0) {
-                return this.imageAssets[modeKey][type];
-            }
-            if (this.imageAssets && Array.isArray(this.imageAssets[type]) && this.imageAssets[type].length > 0) {
-                return this.imageAssets[type];
-            }
-            return [];
-        },
-
-        updateHeroBg() {
-            const bgList = this.getThemeImages('backgrounds');
-            if (bgList.length > 0) {
-                this.heroBg = bgList[Math.floor(Math.random() * bgList.length)];
-            }
-        },
-
-        updatePortfolioImages() {
-            const placeholders = this.getThemeImages('placeholderImgs');
-            if (!placeholders || placeholders.length === 0) return;
-
-            let nonCustomCounter = 0;
-            this.portfolioItems.forEach(item => {
-                if (!item.isCustomImg) {
-                    if (item.placeholderIndex === undefined) {
-                        item.placeholderIndex = nonCustomCounter;
-                    }
-                    nonCustomCounter++;
-                    const newSrc = placeholders[item.placeholderIndex % placeholders.length];
-                    if (item.imgSrc !== newSrc) {
-                        item.imgLoaded = false;
-                        item.imgSrc = newSrc;
-                    }
-                }
-            });
         },
 
         applyTheme() {
@@ -696,61 +643,103 @@ const registerPortfolioApp = () => {
             }
         },
 
-        // GitHub Preloader State
-        isLoading: true,
-        loadingProgress: 15,
-        loadingStepIndex: 0,
-        loadingLogs: [
-            { text: 'git init --quiet && git remote add origin https://github.com/alirezaevil81.git', done: true },
-            { text: 'fetching remote repositories & live profile metadata...', done: false },
-            { text: 'resolving technical matrix & component trees...', done: false },
-            { text: 'production build synchronized successfully [branch: main] ✓', done: false }
-        ],
-        
+        // GitHub-Themed Site Preloader & Background Sync State
+        sitePreloaderActive: true,
+        isSyncing: true,
+        loadingProgress: 32,
+
         // Typewriter Logic
         typedText: '',
-        typedStringsEn: ['PHP Developer', 'Python Developer', 'Laravel Developer', 'WordPress Developer', 'Backend Specialist', 'API & Web Architect'],
-        typedStringsFa: ['برنامه‌نویس PHP هستم', 'برنامه‌نویس پایتون هستم', 'برنامه‌نویس لاراول هستم', 'برنامه‌نویس وردپرس هستم', 'توسعه‌دهنده بک‌اند هستم', 'معمار وب و API هستم'],
-        typedStrings: ['PHP Developer', 'Python Developer', 'Laravel Developer', 'WordPress Developer', 'Backend Specialist', 'API & Web Architect'],
+        typedStringsEn: ['Web & E-Commerce Designer', 'WordPress & WooCommerce Specialist', 'PHP & Laravel Developer', 'Python & API Engineer'],
+        typedStringsFa: ['طراح سایت و فروشگاه اینترنتی', 'متخصص وردپرس و ووکامرس', 'برنامه‌نویس PHP و لاراول', 'توسعه‌دهنده پایتون و سئو فنی'],
+        typedStrings: ['Web & E-Commerce Designer', 'WordPress & WooCommerce Specialist', 'PHP & Laravel Developer', 'Python & API Engineer'],
         stringIndex: 0,
         isDeleting: false,
         typeTimeout: null,
 
-        // UI States for animations
-        showHeroContent: false,
-        showAboutContent: true,
+        // Hero Core Engineering Focus (Clean Architectural Summary)
+        coreFocusItems: [
+            {
+                iconId: 'icon-globe',
+                iconClass: 'text-sky-600 dark:text-sky-400 bg-sky-50 dark:bg-sky-950/60',
+                title: { fa: 'طراحی سایت، وردپرس و فروشگاه اینترنتی', en: 'Web Design, WordPress & E-Commerce' },
+                detail: 'Custom Stores · WooCommerce · Plugins'
+            },
+            {
+                iconId: 'icon-server',
+                iconClass: 'text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/60',
+                title: { fa: 'بک‌اند، REST API و معماری نرم‌افزار', en: 'Backend Engineering & REST APIs' },
+                detail: 'PHP · Laravel · Python · FastAPI'
+            },
+            {
+                iconId: 'icon-bolt',
+                iconClass: 'text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/60',
+                title: { fa: 'سرعت، دیتابیس، سئو فنی و جئو (GEO)', en: 'Speed, Databases, SEO & GEO' },
+                detail: 'MySQL · Redis · Core Web Vitals · Schema'
+            }
+        ],
+
+        marqueeDomains: [
+            'Custom Website Design',
+            'WordPress & WooCommerce Stores',
+            'PHP & Laravel Architecture',
+            'Python & FastAPI Services',
+            'MySQL & Redis Optimization',
+            'Technical SEO, Schema & GEO'
+        ],
+
+        // UI Animation States
         skillsVisible: false,
-        showStats: [true, true, true, true], // Followers, Following, Repos, Gists
         activeFaq: 0,
         faqs: [
             {
                 q: {
-                    fa: 'علیرضا هرجی کیست و چه تخصصی در برنامه‌نویسی دارد؟',
-                    en: 'Who is Alireza Haraji and what is his programming specialization?'
+                    fa: 'علیرضا هرجی کیست و چه تخصصی در طراحی سایت و برنامه‌نویسی دارد؟',
+                    en: 'Who is Alireza Haraji and what is his web design & programming specialization?'
                 },
                 a: {
-                    fa: 'علیرضا هرجی برنامه‌نویس و توسعه‌دهنده بک‌اند با بیش از ۵ سال تجربه در مهندسی وب است. تمرکز اصلی او بر توسعه سیستم‌های مقیاس‌پذیر با PHP، لاراول (Laravel)، پایتون (Python)، طراحی REST API، بهینه‌سازی دیتابیس‌های MySQL/Redis و ساخت پلاگین‌های اختصاصی وردپرس است.',
-                    en: 'Alireza Haraji is a backend and web programmer with over 5 years of hands-on engineering experience. His core stack includes PHP, Laravel, Python, RESTful API architecture, MySQL/Redis performance optimization, and custom WordPress plugin development.'
+                    fa: 'علیرضا هرجی طراح سایت، متخصص وردپرس و فروشگاه اینترنتی و برنامه‌نویس بک‌اند با بیش از ۵ سال تجربه است. تمرکز اصلی او طراحی وب‌سایت‌های پرسرعت و سئومحور، راه‌اندازی فروشگاه‌های حرفه‌ای با ووکامرس، توسعه افزونه اختصاصی وردپرس و مهندسی بک‌اند با PHP، لاراول و پایتون است.',
+                    en: 'Alireza Haraji is a Web Designer, WordPress & WooCommerce E-Commerce Specialist, and Backend Developer with over 5 years of experience crafting fast SEO-ready websites, online stores, custom WordPress plugins, and PHP/Laravel/Python APIs.'
                 }
             },
             {
                 q: {
-                    fa: 'در بخش نمونه‌کارها چه نوع پروژه‌هایی قابل مشاهده است؟',
-                    en: 'What kinds of projects are showcased in the portfolio?'
+                    fa: 'علیرضا هرجی چه خدمات طراحی سایت و فروشگاه اینترنتی ارائه می‌دهد؟',
+                    en: 'What web design, WordPress, and e-commerce services does Alireza Haraji provide?'
                 },
                 a: {
-                    fa: 'مجموعه پروژه‌ها شامل سامانه‌های وب زنده (مانند داشبورد لحظه‌ای قیمت طلا و ارز Market-IR، اپلیکیشن رستا، سامانه هواشناسی Weather-Pro، ابزار اتوماسیون پایتون Instagrapi CLI Bot و فروشگاه‌های آنلاین AzadPc و Compressorsepah) به همراه مخازن متن‌باز گیت‌هاب است.',
-                    en: 'Featured works span live web applications—including Market-IR (real-time currency & gold dashboard), Rasta, Weather-Pro, Instagrapi CLI Bot, and e-commerce platforms AzadPc & Compressorsepah—alongside open-source GitHub repositories.'
+                    fa: 'خدمات تخصصی شامل طراحی سایت شرکتی و فروشگاهی، توسعه و سفارشی‌سازی فروشگاه اینترنتی وردپرس و ووکامرس، اتصال درگاه پرداخت و حمل‌ونقل، طراحی افزونه‌های اختصاصی و بهینه‌سازی سرعت لود و ساختار سئو فنی است.',
+                    en: 'Services include custom corporate and portfolio web design, scalable WordPress & WooCommerce e-commerce store creation, payment & shipping integrations, custom plugins, and Core Web Vitals speed tuning.'
                 }
             },
             {
                 q: {
-                    fa: 'آیا علیرضا هرجی برای پروژه‌های برنامه‌نویسی و همکاری آماده است؟',
-                    en: 'Is Alireza Haraji available for programming projects and hiring?'
+                    fa: 'در بخش نمونه‌کارها چه وب‌سایت‌ها و پروژه‌هایی قابل مشاهده است؟',
+                    en: 'What websites and projects are showcased in the portfolio?'
                 },
                 a: {
-                    fa: 'بله، در حال حاضر امکان همکاری در پروژه‌های طراحی وب، توسعه بک‌اند، پیاده‌سازی API، بهینه‌سازی سرعت و سئوی فنی و همچنین موقعیت‌های شغلی تمام‌وقت یا ریموت وجود دارد.',
-                    en: 'Yes. He is available for backend engineering, custom web application development, API integration, technical SEO optimization, and remote or full-time engineering roles.'
+                    fa: 'مجموعه نمونه‌کارها شامل فروشگاه‌های اینترنتی واقعی (آزاد پی‌سی azadpc.com و کمپرسور سپاه compressorsepah.ir)، وب‌اپلیکیشن‌های زنده Market-IR (قیمت لحظه‌ای طلا و ارز)، رستا (Rasta)، سامانه هواشناسی Weather-Pro، ابزار پایتون Instagrapi CLI Bot و پروژه‌های متن‌باز PHP در گیت‌هاب است.',
+                    en: 'Featured works include live e-commerce stores AzadPc (azadpc.com) and Compressorsepah (compressorsepah.ir), Market-IR live financial dashboard, Rasta, Weather-Pro, Instagrapi CLI Bot, and open-source PHP tools on GitHub.'
+                }
+            },
+            {
+                q: {
+                    fa: 'آیا وب‌سایت‌های طراحی‌شده از نظر سرعت، سئو (SEO) و جئو (GEO) بهینه‌سازی می‌شوند؟',
+                    en: 'Are websites optimized for speed, Technical SEO, and GEO (AI Search)?'
+                },
+                a: {
+                    fa: 'بله، تمامی وب‌سایت‌ها و فروشگاه‌های اینترنتی با استانداردهای Core Web Vitals، معماری تمیز اسکیما (Schema.org JSON-LD)، ساختار داده سازگار با موتورهای جستجو و هوش مصنوعی (GEO) و کشینگ بهینه MySQL/Redis پیاده‌سازی می‌شوند.',
+                    en: 'Yes. Every website and online store is engineered with Core Web Vitals speed tuning, connected Schema.org JSON-LD structured data, AI-readable GEO architecture, and optimized database/Redis caching.'
+                }
+            },
+            {
+                q: {
+                    fa: 'آیا علیرضا هرجی برای سفارش طراحی سایت و همکاری آماده است؟',
+                    en: 'Is Alireza Haraji available for new web design, store, or backend projects?'
+                },
+                a: {
+                    fa: 'بله، در حال حاضر امکان سفارش طراحی سایت، راه‌اندازی فروشگاه اینترنتی وردپرس و ووکامرس، توسعه بک‌اند و بهینه‌سازی سئو فنی به صورت پروژه‌ای یا همکاری ریموت و تمام‌وقت وجود دارد.',
+                    en: 'Yes. He is currently available for custom website design, WooCommerce e-commerce builds, WordPress plugin engineering, technical SEO/GEO, and remote or full-time development roles.'
                 }
             },
             {
@@ -759,195 +748,196 @@ const registerPortfolioApp = () => {
                     en: 'How can I contact Alireza Haraji?'
                 },
                 a: {
-                    fa: 'سریع‌ترین راه‌های ارتباطی ایمیل مستقیم به نشانی alirezask385@gmail.com، پیام در تلگرام (@alirezaharaji)، شبکه لینکدین یا بررسی مخازن در گیت‌هاب (@alirezaevil81) است.',
-                    en: 'You can reach out directly via email at alirezask385@gmail.com, Telegram (@alirezaharaji), LinkedIn, or GitHub (@alirezaevil81).'
+                    fa: 'سریع‌ترین راه برای شروع همکاری، ارسال پیام در تلگرام (@alirezaharaji) است؛ همچنین از طریق ایمیل alirezask385@gmail.com، لینکدین یا گیت‌هاب (@alirezaevil81) می‌توانید در ارتباط باشید.',
+                    en: 'The fastest way to collaborate is via Telegram (@alirezaharaji). You can also reach out via email at alirezask385@gmail.com, LinkedIn, or GitHub (@alirezaevil81).'
                 }
             }
         ],
 
-        // Skill Data
+        // Skill Data (Self-hosted SVG iconId)
         skills: [
-            { 
-                name: 'PHP / Laravel', 
-                level: '85%', 
+            {
+                name: 'PHP / Laravel',
+                level: '85%',
                 numericLevel: 85,
-                icon: 'fa-brands fa-php', 
-                iconBg: 'bg-indigo-50 text-indigo-600', 
-                barGradient: 'from-indigo-500 to-indigo-700',
-                badgeColor: 'text-indigo-700 bg-indigo-50 border-indigo-200',
+                scale: 0.85,
+                iconId: 'icon-php',
+                iconBg: 'bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400',
+                barGradient: 'from-indigo-500 to-indigo-600',
+                badgeColor: 'text-indigo-700 dark:text-indigo-300',
                 tagline: {
                     fa: 'معماری بک‌اند، REST API و Eloquent ORM',
                     en: 'Backend Architecture, REST APIs & Eloquent ORM'
                 }
             },
-            { 
-                name: 'Python / Django', 
-                level: '75%', 
+            {
+                name: 'Python / Django',
+                level: '75%',
                 numericLevel: 75,
-                icon: 'fa-brands fa-python', 
-                iconBg: 'bg-blue-50 text-blue-600', 
-                barGradient: 'from-blue-600 to-yellow-500',
-                badgeColor: 'text-blue-700 bg-blue-50 border-blue-200',
+                scale: 0.75,
+                iconId: 'icon-python',
+                iconBg: 'bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400',
+                barGradient: 'from-blue-600 to-amber-500',
+                badgeColor: 'text-blue-700 dark:text-blue-300',
                 tagline: {
                     fa: 'الگوریتم‌ها، پردازش داده و سیستم‌های میان‌افزاری',
                     en: 'Algorithms, Data Processing & Middleware Systems'
                 }
             },
-            { 
-                name: 'WordPress / CMS', 
-                level: '90%', 
+            {
+                name: 'WordPress / CMS',
+                level: '90%',
                 numericLevel: 90,
-                icon: 'fa-brands fa-wordpress', 
-                iconBg: 'bg-sky-50 text-sky-600', 
-                barGradient: 'from-sky-500 to-blue-700',
-                badgeColor: 'text-sky-700 bg-sky-50 border-sky-200',
+                scale: 0.90,
+                iconId: 'icon-wordpress',
+                iconBg: 'bg-sky-50 dark:bg-sky-950/60 text-sky-600 dark:text-sky-400',
+                barGradient: 'from-sky-500 to-blue-600',
+                badgeColor: 'text-sky-700 dark:text-sky-300',
                 tagline: {
                     fa: 'توسعه افزونه‌های اختصاصی، ووکامرس و هدلس',
                     en: 'Custom Plugin Development, WooCommerce & Headless'
                 }
             },
-            { 
-                name: 'MySQL & Databases', 
-                level: '85%', 
+            {
+                name: 'MySQL & Databases',
+                level: '85%',
                 numericLevel: 85,
-                icon: 'fa-solid fa-database', 
-                iconBg: 'bg-emerald-50 text-emerald-600', 
-                barGradient: 'from-emerald-500 to-teal-700',
-                badgeColor: 'text-emerald-700 bg-emerald-50 border-emerald-200',
+                scale: 0.85,
+                iconId: 'icon-database',
+                iconBg: 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400',
+                barGradient: 'from-emerald-500 to-teal-600',
+                badgeColor: 'text-emerald-700 dark:text-emerald-300',
                 tagline: {
                     fa: 'طراحی اسکیما، بهینه‌سازی کوئری و یکپارچگی داده‌ها',
                     en: 'Schema Design, Query Optimization & Data Integrity'
                 }
             },
-            { 
-                name: 'JavaScript & Web APIs', 
-                level: '70%', 
+            {
+                name: 'JavaScript & Web APIs',
+                level: '70%',
                 numericLevel: 70,
-                icon: 'fa-brands fa-square-js', 
-                iconBg: 'bg-amber-50 text-amber-500', 
-                barGradient: 'from-amber-400 to-yellow-600',
-                badgeColor: 'text-amber-700 bg-amber-50 border-amber-200',
+                scale: 0.70,
+                iconId: 'icon-js',
+                iconBg: 'bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400',
+                barGradient: 'from-amber-400 to-orange-500',
+                badgeColor: 'text-amber-700 dark:text-amber-300',
                 tagline: {
                     fa: 'اکمااسکریپت مدرن، تعامل با DOM و Alpine.js',
                     en: 'Modern ES6+, DOM Manipulation & Alpine.js'
                 }
             },
-            { 
-                name: 'HTML5 & Modern CSS / Tailwind', 
-                level: '95%', 
+            {
+                name: 'HTML5 & Modern CSS',
+                level: '95%',
                 numericLevel: 95,
-                icon: 'fa-brands fa-html5', 
-                iconBg: 'bg-orange-50 text-orange-600', 
-                barGradient: 'from-orange-500 to-red-600',
-                badgeColor: 'text-orange-700 bg-orange-50 border-orange-200',
+                scale: 0.95,
+                iconId: 'icon-html5',
+                iconBg: 'bg-orange-50 dark:bg-orange-950/60 text-orange-600 dark:text-orange-400',
+                barGradient: 'from-orange-500 to-rose-600',
+                badgeColor: 'text-orange-700 dark:text-orange-300',
                 tagline: {
-                    fa: 'ساختار معنایی، Tailwind CSS و رابط کاربری واکنش‌گرا',
-                    en: 'Semantic Architecture, Tailwind CSS & Responsive UI'
+                    fa: 'ساختار معنایی، بهینه‌سازی Core Web Vitals و رابط واکنش‌گرا',
+                    en: 'Semantic Markup, Core Web Vitals & Responsive UI'
                 }
             }
         ],
+
         skillCategories: [
-            { 
-                title: { fa: 'بک‌اند و دیتابیس‌ها', en: 'Backend & Databases' }, 
-                icon: 'fa-solid fa-server',
-                color: 'text-blue-600 bg-blue-50 border-blue-200',
-                skills: ['MySQL', 'PostgreSQL', 'MongoDB', 'Redis', 'Node.js', 'RESTful APIs', 'Database Indexing'] 
+            {
+                title: { fa: 'بک‌اند و دیتابیس‌ها', en: 'Backend & Databases' },
+                iconId: 'icon-server',
+                color: 'text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/60 border-blue-200/80 dark:border-blue-800/60',
+                skills: ['MySQL', 'PostgreSQL', 'MongoDB', 'Redis', 'Node.js', 'RESTful APIs', 'Database Indexing']
             },
-            { 
-                title: { fa: 'فریم‌ورک‌ها و CMS', en: 'Frameworks & CMS' }, 
-                icon: 'fa-solid fa-layer-group',
-                color: 'text-indigo-600 bg-indigo-50 border-indigo-200',
-                skills: ['Laravel', 'Django', 'FastAPI', 'Flask', 'WordPress', 'WooCommerce', 'Blade', 'Symfony'] 
+            {
+                title: { fa: 'فریم‌ورک‌ها و CMS', en: 'Frameworks & CMS' },
+                iconId: 'icon-layers',
+                color: 'text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/60 border-indigo-200/80 dark:border-indigo-800/60',
+                skills: ['Laravel', 'Django', 'FastAPI', 'Flask', 'WordPress', 'WooCommerce', 'Blade', 'Symfony']
             },
-            { 
-                title: { fa: 'معماری و مهندسی نرم‌افزار', en: 'Core Architecture' }, 
-                icon: 'fa-solid fa-cubes-stacked',
-                color: 'text-emerald-600 bg-emerald-50 border-emerald-200',
-                skills: ['OOP (Object-Oriented)', 'Design Patterns', 'Socket Programming', 'Multithreading', 'Microservices', 'API Security'] 
+            {
+                title: { fa: 'معماری و مهندسی نرم‌افزار', en: 'Core Architecture' },
+                iconId: 'icon-cubes',
+                color: 'text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 border-emerald-200/80 dark:border-emerald-800/60',
+                skills: ['OOP', 'Design Patterns', 'Socket Programming', 'Multithreading', 'Microservices', 'API Security']
             },
-            { 
-                title: { fa: 'دوآپس و ابزارهای توسعه', en: 'DevOps & Engineering' }, 
-                icon: 'fa-solid fa-terminal',
-                color: 'text-amber-600 bg-amber-50 border-amber-200',
-                skills: ['Git / GitHub', 'Docker', 'Linux / Bash', 'CI/CD Pipelines', 'Agile / Scrum', 'Unit Testing', 'Postman', 'SEO'] 
+            {
+                title: { fa: 'دوآپس، سئو و ابزارها', en: 'DevOps & SEO/GEO' },
+                iconId: 'icon-terminal',
+                color: 'text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/60 border-amber-200/80 dark:border-amber-800/60',
+                skills: ['Git / GitHub', 'Docker', 'Linux / Bash', 'CI/CD Pipelines', 'Technical SEO', 'GEO / Schema', 'Unit Testing']
             }
         ],
+
         softSkills: [
-            { 
+            {
                 category: { fa: 'مهندسی کد', en: 'Code Craftsmanship' },
-                title: { fa: 'معماری تمیز و اصول SOLID', en: 'Clean Architecture & SOLID' }, 
+                title: { fa: 'معماری تمیز و اصول SOLID', en: 'Clean Architecture & SOLID' },
                 description: {
                     fa: 'ساختاردهی کدهای مقیاس‌پذیر با تفکیک وظایف، اصول DRY و الگوهای طراحی خوانا و قابل نگهداری.',
                     en: 'Structuring scalable codebases with strict separation of concerns, DRY principles, and maintainable design patterns.'
                 },
-                icon: 'fa-solid fa-code',
-                color: 'text-blue-600 bg-blue-50 border-blue-200/80',
-                accentBar: 'bg-blue-600',
-                tag: { fa: 'نگهداری_پذیری', en: 'Maintainability' }
+                iconId: 'icon-code',
+                color: 'text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/60 border-blue-200/80 dark:border-blue-800/60',
+                tag: { fa: 'نگهداری‌پذیری', en: 'Maintainability' }
             },
-            { 
+            {
                 category: { fa: 'کیفیت سیستم', en: 'System Quality' },
-                title: { fa: 'کارایی و بهینه‌سازی کش', en: 'Performance & Caching' }, 
+                title: { fa: 'کارایی و بهینه‌سازی کش', en: 'Performance & Caching' },
                 description: {
                     fa: 'بهینه‌سازی اجرای کوئری‌های پرترافیک، ایندکس‌گذاری دیتابیس، کاهش تاخیر و استراتژی‌های کشینگ حافظه.',
                     en: 'Optimizing high-throughput query execution, database indexing, latency reduction, and memory caching strategies.'
                 },
-                icon: 'fa-solid fa-gauge-high',
-                color: 'text-indigo-600 bg-indigo-50 border-indigo-200/80',
-                accentBar: 'bg-indigo-600',
-                tag: { fa: 'توان_پردازشی_بالا', en: 'High Throughput' }
+                iconId: 'icon-gauge',
+                color: 'text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/60 border-indigo-200/80 dark:border-indigo-800/60',
+                tag: { fa: 'توان پردازشی بالا', en: 'High Throughput' }
             },
-            { 
+            {
                 category: { fa: 'امنیت در اولویت', en: 'Security First' },
-                title: { fa: 'کدنویسی امن و استانداردهای OWASP', en: 'Secure Coding & OWASP' }, 
+                title: { fa: 'کدنویسی امن و استانداردهای OWASP', en: 'Secure Coding & OWASP' },
                 description: {
                     fa: 'اعتبارسنجی دقیق ورودی‌ها، احراز هویت توکن‌محور، محدودسازی نرخ درخواست و طراحی تدافعی API.',
                     en: 'Implementing rigorous input sanitization, token-based authentication, rate limiting, and defensive API design.'
                 },
-                icon: 'fa-solid fa-shield-halved',
-                color: 'text-emerald-600 bg-emerald-50 border-emerald-200/80',
-                accentBar: 'bg-emerald-600',
-                tag: { fa: 'امنیت_محور', en: 'Security by Design' }
+                iconId: 'icon-shield',
+                color: 'text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 border-emerald-200/80 dark:border-emerald-800/60',
+                tag: { fa: 'امنیت‌محور', en: 'Security by Design' }
             },
-            { 
+            {
                 category: { fa: 'فرهنگ چابک', en: 'Agile Culture' },
-                title: { fa: 'متدولوژی چابک و منتورینگ تیم', en: 'Agile & Team Mentorship' }, 
+                title: { fa: 'متدولوژی چابک و منتورینگ تیم', en: 'Agile & Team Mentorship' },
                 description: {
                     fa: 'مشارکت فعال در اسپرینت‌ها، مدیریت بک‌لاگ، بازبینی سازنده کدها و همراهی و راهنمایی توسعه‌دهندگان.',
-                    en: 'Active participation in sprint workflows, backlog grooming, constructive peer reviews, and onboarding junior developers.'
+                    en: 'Active participation in sprint workflows, backlog grooming, constructive peer reviews, and onboarding developers.'
                 },
-                icon: 'fa-solid fa-users-gear',
-                color: 'text-amber-600 bg-amber-50 border-amber-200/80',
-                accentBar: 'bg-amber-600',
-                tag: { fa: 'همکاری_تیمی', en: 'Collaboration' }
+                iconId: 'icon-users',
+                color: 'text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/60 border-amber-200/80 dark:border-amber-800/60',
+                tag: { fa: 'همکاری تیمی', en: 'Collaboration' }
             },
-            { 
+            {
                 category: { fa: 'پایداری عملیاتی', en: 'Operational Reliability' },
-                title: { fa: 'عیب‌یابی و قابلیت مشاهده‌پذیری', en: 'Troubleshooting & Observability' }, 
+                title: { fa: 'عیب‌یابی و قابلیت مشاهده‌پذیری', en: 'Troubleshooting & Observability' },
                 description: {
-                    fa: 'تحلیل سریع ریشه خطاها، ردیابی خطاهای پروداکشن، لاگ‌گذاری ساختاریافته و دیباگ پیشگیرانه در سیستم‌های زنده.',
+                    fa: 'تحلیل سریع ریشه خطاها، ردیابی خطاهای پروداکشن، لاگ‌گذاری ساختاریافته و دیباگ پیشگیرانه.',
                     en: 'Rapid root-cause analysis, production error tracking, structured logging, and preventive debugging in live services.'
                 },
-                icon: 'fa-solid fa-screwdriver-wrench',
-                color: 'text-rose-600 bg-rose-50 border-rose-200/80',
-                accentBar: 'bg-rose-600',
-                tag: { fa: 'پایداری_حداکثری', en: 'Zero Downtime' }
+                iconId: 'icon-wrench',
+                color: 'text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/60 border-rose-200/80 dark:border-rose-800/60',
+                tag: { fa: 'پایداری حداکثری', en: 'Zero Downtime' }
             },
-            { 
+            {
                 category: { fa: 'حل مسئله', en: 'Problem Solving' },
-                title: { fa: 'حل مسئله و تفکر الگوریتمی', en: 'Algorithmic Problem-Solving' }, 
+                title: { fa: 'حل مسئله و تفکر الگوریتمی', en: 'Algorithmic Problem-Solving' },
                 description: {
                     fa: 'تجزیه منطق پیچیده کسب‌وکار به الگوریتم‌های کارآمد، قابل تست و بهینه جهت پردازش و تبدیل داده‌ها.',
                     en: 'Breaking down complex business logic into efficient, testable, and optimized algorithms for data transformation.'
                 },
-                icon: 'fa-solid fa-brain',
-                color: 'text-sky-600 bg-sky-50 border-sky-200/80',
-                accentBar: 'bg-sky-600',
-                tag: { fa: 'تفکر_تحلیلی', en: 'Analytical' }
+                iconId: 'icon-brain',
+                color: 'text-sky-600 dark:text-sky-400 bg-sky-50 dark:bg-sky-950/60 border-sky-200/80 dark:border-sky-800/60',
+                tag: { fa: 'تفکر تحلیلی', en: 'Analytical' }
             }
         ],
 
-        // Education & Experience Data
         education: [
             {
                 period: { fa: '۱۴۰۰ — اکنون', en: '2021 — Present' },
@@ -964,8 +954,7 @@ const registerPortfolioApp = () => {
             {
                 role: { fa: 'توسعه‌دهنده پایتون', en: 'Python Developer' },
                 tag: 'PYTHON',
-                tagClass: 'bg-[#1E3A5F] text-[#FFD43B] border border-[#FFD43B]/40',
-                badgeClass: 'bg-blue-50 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300 border-blue-200/70 dark:border-blue-700/60',
+                tagTextClass: 'text-blue-600 dark:text-blue-400',
                 dotClass: 'bg-blue-600',
                 period: { fa: '۱۴۰۱ — اکنون', en: '2022 — Present' },
                 subtitle: { fa: 'مهندسی بک‌اند و سرویس‌های میان‌افزاری', en: 'Backend Engineering & Middleware' },
@@ -1004,8 +993,7 @@ const registerPortfolioApp = () => {
             {
                 role: { fa: 'توسعه‌دهنده PHP و وب‌مستر', en: 'PHP Developer & Webmaster' },
                 tag: 'PHP',
-                tagClass: 'bg-[#6366F1] text-white',
-                badgeClass: 'bg-indigo-50 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-300 border-indigo-200/70 dark:border-indigo-700/60',
+                tagTextClass: 'text-indigo-600 dark:text-indigo-400',
                 dotClass: 'bg-indigo-600',
                 period: { fa: '۱۳۹۸ — اکنون', en: '2019 — Present' },
                 subtitle: { fa: 'وب‌اپلیکیشن‌ها و راهکارهای تجارت الکترونیک', en: 'Web Applications & E-Commerce Solutions' },
@@ -1057,16 +1045,20 @@ const registerPortfolioApp = () => {
             }
         ],
 
-        // Image Assets Logic
-        heroBg: '', // Selected background for hero section
-        imageAssets: null, // Stores fetched image links from JSON
-
-        // Portfolio Logic
+        // Portfolio State & Interactive Modal
         activeFilter: 'all',
         isCategoryDropdownOpen: false,
+        activePreview: null,
+        previewMode: 'live',
+        previewDevice: 'desktop',
+        modalIframeLoaded: false,
+        copiedUrl: false,
+        portfolioObserver: null,
+        liveResizeObserver: null,
+
         portfolioItems: [
             {
-                imgSrc: '',
+                imgSrc: ASSET_BASE + 'assets/img/portfolio/market-ir.webp',
                 title: 'market-ir',
                 description: {
                     fa: 'داشبورد واکنش‌گرا و لحظه‌ای برای رصد قیمت طلا، سکه، ارز و صندوق‌های سرمایه‌گذاری با پیش‌نمایش زنده وب',
@@ -1076,14 +1068,16 @@ const registerPortfolioApp = () => {
                 repoUrl: 'https://github.com/alirezaevil81/market-ir',
                 category: 'JavaScript',
                 websiteUrl: 'https://www.exxondev.ir/market-ir/',
-                canEmbedLive: false,
+                cardMode: 'live',
+                iframeVisible: false,
+                iframeLoaded: false,
+                iframeTimedOut: false,
                 imgLoaded: false,
                 imgError: false,
-                iframeLoaded: false,
-                isCustomImg: false
+                isCustomImg: true
             },
             {
-                imgSrc: '',
+                imgSrc: ASSET_BASE + 'assets/img/portfolio/rasta.webp',
                 title: 'Rasta',
                 description: {
                     fa: 'اپلیکیشن وب رستا (Rasta) برای پیگیری ترک عادت‌ها، مدیریت روزشمار پاکی و ایجاد عادت‌های مثبت',
@@ -1093,14 +1087,16 @@ const registerPortfolioApp = () => {
                 repoUrl: 'https://github.com/alirezaevil81/Rasta',
                 category: 'HTML',
                 websiteUrl: 'https://www.exxondev.ir/Rasta/',
-                canEmbedLive: false,
+                cardMode: 'live',
+                iframeVisible: false,
+                iframeLoaded: false,
+                iframeTimedOut: false,
                 imgLoaded: false,
                 imgError: false,
-                iframeLoaded: false,
-                isCustomImg: false
+                isCustomImg: true
             },
             {
-                imgSrc: '',
+                imgSrc: ASSET_BASE + 'assets/img/portfolio/weather-pro.webp',
                 title: 'weather-pro',
                 description: {
                     fa: 'سامانه مدرن پیش‌بینی آب‌وهوا، شاخص کیفیت هوا (AQI) و نقشه‌های هواشناسی با رابط تعاملی',
@@ -1110,14 +1106,16 @@ const registerPortfolioApp = () => {
                 repoUrl: 'https://github.com/alirezaevil81/weather-pro',
                 category: 'JavaScript',
                 websiteUrl: 'https://www.exxondev.ir/weather-pro/',
-                canEmbedLive: false,
+                cardMode: 'live',
+                iframeVisible: false,
+                iframeLoaded: false,
+                iframeTimedOut: false,
                 imgLoaded: false,
                 imgError: false,
-                iframeLoaded: false,
-                isCustomImg: false
+                isCustomImg: true
             },
             {
-                imgSrc: '',
+                imgSrc: ASSET_BASE + 'assets/img/portfolio/instagrapi-cli-bot.webp',
                 title: 'instagrapi-cli-bot',
                 description: {
                     fa: 'ربات خط فرمان و ابزار اتوماسیون اینستاگرام با پایتون همراه با مستندات تعاملی تحت وب',
@@ -1127,43 +1125,49 @@ const registerPortfolioApp = () => {
                 repoUrl: 'https://github.com/alirezaevil81/instagrapi-cli-bot',
                 category: 'Python',
                 websiteUrl: 'https://www.exxondev.ir/instagrapi-cli-bot/',
-                canEmbedLive: false,
+                cardMode: 'live',
+                iframeVisible: false,
+                iframeLoaded: false,
+                iframeTimedOut: false,
                 imgLoaded: false,
                 imgError: false,
-                iframeLoaded: false,
-                isCustomImg: false
+                isCustomImg: true
             },
-            { 
-                imgSrc: ASSET_BASE + 'assets/img/portfolio/azadpc.webp', 
-                title: 'AzadPc', 
+            {
+                imgSrc: ASSET_BASE + 'assets/img/portfolio/azadpc.webp',
+                title: 'AzadPc',
                 description: {
                     fa: 'فروشگاه تخصصی قطعات کامپیوتر، لپ‌تاپ و سیستم‌های گیمینگ حرفه‌ای',
                     en: 'Specialized e-commerce platform for gaming PCs, laptops, and hardware components'
-                }, 
-                link: 'https://azadpc.com', 
-                category: 'WordPress', 
-                websiteUrl: 'https://azadpc.com', 
-                canEmbedLive: false,
-                imgLoaded: false, 
-                imgError: false,
+                },
+                link: 'https://azadpc.com',
+                category: 'WordPress',
+                websiteUrl: 'https://azadpc.com',
+                cardMode: 'live',
+                iframeVisible: false,
                 iframeLoaded: false,
-                isCustomImg: true 
+                iframeTimedOut: false,
+                imgLoaded: false,
+                imgError: false,
+                isCustomImg: true
             },
-            { 
-                imgSrc: ASSET_BASE + 'assets/img/portfolio/compressorsepah.webp', 
-                title: 'Compressorsepah', 
+            {
+                imgSrc: ASSET_BASE + 'assets/img/portfolio/compressorsepah.webp',
+                title: 'Compressorsepah',
                 description: {
                     fa: 'فروشگاه آنلاین انواع کمپرسور و ابزارآلات صنعتی با طراحی واکنش‌گرا و عملکرد بهینه‌شده',
                     en: 'Industrial compressors and machinery e-commerce platform with optimized performance'
-                }, 
-                link: 'https://compressorsepah.ir', 
-                category: 'WordPress', 
-                websiteUrl: 'https://compressorsepah.ir', 
-                canEmbedLive: false,
-                imgLoaded: false, 
-                imgError: false,
+                },
+                link: 'https://compressorsepah.ir',
+                category: 'WordPress',
+                websiteUrl: 'https://compressorsepah.ir',
+                cardMode: 'live',
+                iframeVisible: false,
                 iframeLoaded: false,
-                isCustomImg: true 
+                iframeTimedOut: false,
+                imgLoaded: false,
+                imgError: false,
+                isCustomImg: true
             },
             {
                 imgSrc: ASSET_BASE + 'assets/img/portfolio/bilmakh.webp',
@@ -1175,10 +1179,12 @@ const registerPortfolioApp = () => {
                 link: 'https://github.com/alirezaevil81/bilmakh',
                 repoUrl: 'https://github.com/alirezaevil81/bilmakh',
                 category: 'PHP',
-                canEmbedLive: false,
+                cardMode: 'image',
+                iframeVisible: false,
+                iframeLoaded: false,
+                iframeTimedOut: false,
                 imgLoaded: false,
                 imgError: false,
-                iframeLoaded: false,
                 isCustomImg: true
             },
             {
@@ -1191,10 +1197,12 @@ const registerPortfolioApp = () => {
                 link: 'https://github.com/alirezaevil81/freepik-geter',
                 repoUrl: 'https://github.com/alirezaevil81/freepik-geter',
                 category: 'PHP',
-                canEmbedLive: false,
+                cardMode: 'image',
+                iframeVisible: false,
+                iframeLoaded: false,
+                iframeTimedOut: false,
                 imgLoaded: false,
                 imgError: false,
-                iframeLoaded: false,
                 isCustomImg: true
             },
             {
@@ -1207,36 +1215,146 @@ const registerPortfolioApp = () => {
                 link: 'https://github.com/alirezaevil81/weblog-plus',
                 repoUrl: 'https://github.com/alirezaevil81/weblog-plus',
                 category: 'PHP',
-                canEmbedLive: false,
+                cardMode: 'image',
+                iframeVisible: false,
+                iframeLoaded: false,
+                iframeTimedOut: false,
                 imgLoaded: false,
                 imgError: false,
-                iframeLoaded: false,
                 isCustomImg: true
             }
         ],
 
-        async probeLivePreview(item) {
-            if (!item || !item.websiteUrl) return;
-            const target = item.websiteUrl;
-            if (!/^https:\/\//i.test(target)) return;
+        getCardSpanClass() {
+            return '';
+        },
 
-            let controller = null;
-            let timer = null;
-            try {
-                controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
-                if (controller) {
-                    timer = setTimeout(() => controller.abort(), 5000);
+        activateCardLiveIframe(item) {
+            if (!item || !item.websiteUrl) return;
+            if (!item.iframeVisible) {
+                item.iframeVisible = true;
+                item.iframeTimedOut = false;
+                setTimeout(() => {
+                    if (!item.iframeLoaded && item.iframeVisible) {
+                        item.iframeTimedOut = true;
+                    }
+                }, 9000);
+            }
+        },
+
+        onCardIframeLoad(item) {
+            if (!item) return;
+            item.iframeLoaded = true;
+            item.iframeTimedOut = false;
+        },
+
+        toggleCardMode(item) {
+            if (!item || !item.websiteUrl) return;
+            if (item.cardMode === 'live') {
+                item.cardMode = 'image';
+            } else {
+                item.cardMode = 'live';
+                item.iframeTimedOut = false;
+                this.activateCardLiveIframe(item);
+                this.$nextTick(() => this.rescaleAllLiveFrames());
+            }
+        },
+
+        rescaleAllLiveFrames() {
+            document.querySelectorAll('.live-preview-stage').forEach((stage) => {
+                const w = stage.clientWidth;
+                if (w > 0) {
+                    stage.style.setProperty('--live-scale', (w / 1280).toFixed(4));
                 }
-                await fetch(target, {
-                    mode: 'no-cors',
-                    cache: 'no-store',
-                    signal: controller ? controller.signal : undefined
+            });
+        },
+
+        observePortfolioCards() {
+            const stages = document.querySelectorAll('.live-preview-stage[data-project-title]');
+            if (stages.length === 0) return;
+
+            if (typeof ResizeObserver !== 'undefined') {
+                if (!this.liveResizeObserver) {
+                    this.liveResizeObserver = new ResizeObserver((entries) => {
+                        entries.forEach((entry) => {
+                            const w = entry.contentRect ? entry.contentRect.width : entry.target.clientWidth;
+                            if (w > 0) {
+                                entry.target.style.setProperty('--live-scale', (w / 1280).toFixed(4));
+                            }
+                        });
+                    });
+                }
+                stages.forEach((stage) => this.liveResizeObserver.observe(stage));
+            }
+            this.rescaleAllLiveFrames();
+
+            if (typeof IntersectionObserver === 'undefined') {
+                this.portfolioItems.forEach((item) => this.activateCardLiveIframe(item));
+                return;
+            }
+
+            if (!this.portfolioObserver) {
+                this.portfolioObserver = new IntersectionObserver((entries) => {
+                    entries.forEach((entry) => {
+                        if (entry.isIntersecting) {
+                            const title = entry.target.getAttribute('data-project-title');
+                            const item = this.portfolioItems.find((p) => p.title === title);
+                            if (item && item.websiteUrl && item.cardMode === 'live') {
+                                this.activateCardLiveIframe(item);
+                            }
+                            this.portfolioObserver.unobserve(entry.target);
+                        }
+                    });
+                }, {
+                    rootMargin: '0px 0px -24px 0px',
+                    threshold: 0.12
                 });
-                item.canEmbedLive = true;
-            } catch (e) {
-                item.canEmbedLive = false;
-            } finally {
-                if (timer) clearTimeout(timer);
+            }
+
+            stages.forEach((stage) => {
+                const title = stage.getAttribute('data-project-title');
+                const item = this.portfolioItems.find((p) => p.title === title);
+                if (item && item.websiteUrl && !item.iframeVisible) {
+                    this.portfolioObserver.observe(stage);
+                }
+            });
+        },
+
+        openPreview(item) {
+            if (!item) return;
+            this.activePreview = item;
+            this.previewMode = item.websiteUrl ? 'live' : 'snapshot';
+            this.previewDevice = 'desktop';
+            this.modalIframeLoaded = false;
+            this.copiedUrl = false;
+            try {
+                document.body.style.overflow = 'hidden';
+            } catch (e) {}
+        },
+
+        closePreview() {
+            this.activePreview = null;
+            this.modalIframeLoaded = false;
+            try {
+                document.body.style.overflow = '';
+            } catch (e) {}
+        },
+
+        switchPreviewMode(mode) {
+            this.previewMode = mode;
+            if (mode === 'live') {
+                this.modalIframeLoaded = false;
+            }
+        },
+
+        copyPreviewUrl() {
+            if (!this.activePreview || !this.activePreview.link) return;
+            const url = this.activePreview.link;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(url).then(() => {
+                    this.copiedUrl = true;
+                    setTimeout(() => { this.copiedUrl = false; }, 1800);
+                }).catch(() => {});
             }
         },
 
@@ -1250,98 +1368,84 @@ const registerPortfolioApp = () => {
             }
         },
 
-        // Brand colors for specific tech stacks and categories
         categoryColors: {
             'php': {
-                activeBtn: 'bg-[#6366F1] text-white shadow-md shadow-[#6366F1]/30',
-                badge: 'bg-[#6366F1] text-white border-white/30',
-                text: 'text-[#6366F1]',
+                activeBtn: 'bg-[#6366F1] text-white shadow-sm',
+                text: 'text-[#6366F1] dark:text-indigo-400',
                 dot: 'bg-[#6366F1]',
-                btnHover: 'hover:text-[#6366F1]'
+                btnHover: 'hover:text-[#6366F1] dark:hover:text-indigo-400'
             },
             'python': {
-                activeBtn: 'bg-[#1E3A5F] text-[#FFD43B] shadow-md shadow-[#1E3A5F]/40 border border-[#FFD43B]/40',
-                badge: 'bg-[#1E3A5F] text-[#FFD43B] border-[#FFD43B]/60 font-black',
-                text: 'text-[#1E3A5F]',
+                activeBtn: 'bg-[#1E3A5F] text-[#FFD43B] shadow-sm',
+                text: 'text-[#1E3A5F] dark:text-sky-400',
                 dot: 'bg-[#FFD43B]',
-                btnHover: 'hover:text-[#1E3A5F]'
+                btnHover: 'hover:text-[#1E3A5F] dark:hover:text-sky-300'
             },
             'wordpress': {
-                activeBtn: 'bg-[#0073AA] text-white shadow-md shadow-[#0073AA]/30',
-                badge: 'bg-[#0073AA] text-white border-white/30',
-                text: 'text-[#0073AA]',
+                activeBtn: 'bg-[#0073AA] text-white shadow-sm',
+                text: 'text-[#0073AA] dark:text-sky-400',
                 dot: 'bg-[#0073AA]',
-                btnHover: 'hover:text-[#0073AA]'
+                btnHover: 'hover:text-[#0073AA] dark:hover:text-sky-400'
             },
             'blade': {
-                activeBtn: 'bg-[#E11D48] text-white shadow-md shadow-[#E11D48]/30',
-                badge: 'bg-[#E11D48] text-white border-white/30',
-                text: 'text-[#E11D48]',
+                activeBtn: 'bg-[#E11D48] text-white shadow-sm',
+                text: 'text-[#E11D48] dark:text-rose-400',
                 dot: 'bg-[#E11D48]',
-                btnHover: 'hover:text-[#E11D48]'
+                btnHover: 'hover:text-[#E11D48] dark:hover:text-rose-400'
             },
             'html': {
-                activeBtn: 'bg-[#EA580C] text-white shadow-md shadow-[#EA580C]/30',
-                badge: 'bg-[#EA580C] text-white border-white/30',
-                text: 'text-[#EA580C]',
+                activeBtn: 'bg-[#EA580C] text-white shadow-sm',
+                text: 'text-[#EA580C] dark:text-orange-400',
                 dot: 'bg-[#EA580C]',
-                btnHover: 'hover:text-[#EA580C]'
+                btnHover: 'hover:text-[#EA580C] dark:hover:text-orange-400'
             },
             'javascript': {
-                activeBtn: 'bg-[#D97706] text-white shadow-md shadow-[#D97706]/30',
-                badge: 'bg-[#D97706] text-white border-white/30',
-                text: 'text-[#D97706]',
+                activeBtn: 'bg-[#D97706] text-white shadow-sm',
+                text: 'text-[#D97706] dark:text-amber-400',
                 dot: 'bg-[#D97706]',
-                btnHover: 'hover:text-[#D97706]'
+                btnHover: 'hover:text-[#D97706] dark:hover:text-amber-400'
             },
             'typescript': {
-                activeBtn: 'bg-[#2563EB] text-white shadow-md shadow-[#2563EB]/30',
-                badge: 'bg-[#2563EB] text-white border-white/30',
-                text: 'text-[#2563EB]',
+                activeBtn: 'bg-[#2563EB] text-white shadow-sm',
+                text: 'text-[#2563EB] dark:text-blue-400',
                 dot: 'bg-[#2563EB]',
-                btnHover: 'hover:text-[#2563EB]'
+                btnHover: 'hover:text-[#2563EB] dark:hover:text-blue-400'
             },
             'css': {
-                activeBtn: 'bg-[#0284C7] text-white shadow-md shadow-[#0284C7]/30',
-                badge: 'bg-[#0284C7] text-white border-white/30',
-                text: 'text-[#0284C7]',
+                activeBtn: 'bg-[#0284C7] text-white shadow-sm',
+                text: 'text-[#0284C7] dark:text-sky-400',
                 dot: 'bg-[#0284C7]',
-                btnHover: 'hover:text-[#0284C7]'
+                btnHover: 'hover:text-[#0284C7] dark:hover:text-sky-400'
             },
             'vue': {
-                activeBtn: 'bg-[#10B981] text-white shadow-md shadow-[#10B981]/30',
-                badge: 'bg-[#10B981] text-white border-white/30',
-                text: 'text-[#10B981]',
+                activeBtn: 'bg-[#10B981] text-white shadow-sm',
+                text: 'text-[#10B981] dark:text-emerald-400',
                 dot: 'bg-[#10B981]',
-                btnHover: 'hover:text-[#10B981]'
+                btnHover: 'hover:text-[#10B981] dark:hover:text-emerald-400'
             },
             'react': {
-                activeBtn: 'bg-[#087EA4] text-white shadow-md shadow-[#087EA4]/30',
-                badge: 'bg-[#087EA4] text-white border-white/30',
-                text: 'text-[#087EA4]',
+                activeBtn: 'bg-[#087EA4] text-white shadow-sm',
+                text: 'text-[#087EA4] dark:text-cyan-400',
                 dot: 'bg-[#087EA4]',
-                btnHover: 'hover:text-[#087EA4]'
+                btnHover: 'hover:text-[#087EA4] dark:hover:text-cyan-400'
             },
             'laravel': {
-                activeBtn: 'bg-[#E11D48] text-white shadow-md shadow-[#E11D48]/30',
-                badge: 'bg-[#E11D48] text-white border-white/30',
-                text: 'text-[#E11D48]',
+                activeBtn: 'bg-[#E11D48] text-white shadow-sm',
+                text: 'text-[#E11D48] dark:text-rose-400',
                 dot: 'bg-[#E11D48]',
-                btnHover: 'hover:text-[#E11D48]'
+                btnHover: 'hover:text-[#E11D48] dark:hover:text-rose-400'
             },
             'open source': {
-                activeBtn: 'bg-[#059669] text-white shadow-md shadow-[#059669]/30',
-                badge: 'bg-[#059669] text-white border-white/30',
-                text: 'text-[#059669]',
+                activeBtn: 'bg-[#059669] text-white shadow-sm',
+                text: 'text-[#059669] dark:text-emerald-400',
                 dot: 'bg-[#059669]',
-                btnHover: 'hover:text-[#059669]'
+                btnHover: 'hover:text-[#059669] dark:hover:text-emerald-400'
             },
             'default': {
-                activeBtn: 'bg-blue-600 text-white shadow-md shadow-blue-600/30',
-                badge: 'bg-slate-900/90 text-white border-white/20',
-                text: 'text-blue-600',
+                activeBtn: 'bg-blue-600 text-white shadow-sm',
+                text: 'text-blue-600 dark:text-blue-400',
                 dot: 'bg-blue-600',
-                btnHover: 'hover:text-blue-600'
+                btnHover: 'hover:text-blue-600 dark:hover:text-blue-400'
             }
         },
 
@@ -1364,9 +1468,52 @@ const registerPortfolioApp = () => {
             return this.portfolioItems.filter(item => item.category === cat).length;
         },
 
+        initSpotlight() {
+            try {
+                const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                const finePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+                if (reduced || !finePointer) return;
+            } catch (e) {
+                return;
+            }
+
+            let rafId = null;
+            let pendingEvent = null;
+
+            const updateCoords = () => {
+                rafId = null;
+                if (!pendingEvent) return;
+                const e = pendingEvent;
+                pendingEvent = null;
+
+                const hero = document.getElementById('hero');
+                if (hero) {
+                    const hRect = hero.getBoundingClientRect();
+                    if (e.clientY >= hRect.top && e.clientY <= hRect.bottom) {
+                        hero.style.setProperty('--hero-x', `${Math.round(e.clientX - hRect.left)}px`);
+                        hero.style.setProperty('--hero-y', `${Math.round(e.clientY - hRect.top)}px`);
+                    }
+                }
+
+                const card = e.target && e.target.closest ? e.target.closest('.spotlight-card') : null;
+                if (card) {
+                    const rect = card.getBoundingClientRect();
+                    card.style.setProperty('--spot-x', `${Math.round(e.clientX - rect.left)}px`);
+                    card.style.setProperty('--spot-y', `${Math.round(e.clientY - rect.top)}px`);
+                }
+            };
+
+            document.addEventListener('pointermove', (e) => {
+                pendingEvent = e;
+                if (!rafId) {
+                    rafId = window.requestAnimationFrame(updateCoords);
+                }
+            }, { passive: true });
+        },
+
         initScrollReveal() {
             const revealAllFallback = () => {
-                document.querySelectorAll('.reveal-up').forEach(el => el.classList.add('is-visible'));
+                document.querySelectorAll('.reveal-up, .reveal-scale').forEach(el => el.classList.add('is-visible'));
                 this.skillsVisible = true;
             };
 
@@ -1387,41 +1534,166 @@ const registerPortfolioApp = () => {
                 });
             }, {
                 threshold: 0.08,
-                rootMargin: '0px 0px -40px 0px'
+                rootMargin: '0px 0px -32px 0px'
             });
 
             const observeTargets = () => {
-                document.querySelectorAll('.reveal-up').forEach(el => observer.observe(el));
+                document.querySelectorAll('.reveal-up, .reveal-scale').forEach(el => observer.observe(el));
                 const skillSection = document.getElementById('skill');
                 if (skillSection) observer.observe(skillSection);
             };
 
-            this.$nextTick(() => {
-                observeTargets();
-            });
+            this.$nextTick(() => observeTargets());
             setTimeout(() => {
                 observeTargets();
-                // Ensure skills bar animates cleanly if user scrolled quickly
                 this.skillsVisible = true;
             }, 900);
-            // Safety fallback so nothing remains invisible
-            setTimeout(revealAllFallback, 3500);
+            setTimeout(revealAllFallback, 3200);
+        },
+
+        mergeRepos(repos) {
+            if (!Array.isArray(repos)) return;
+            repos.forEach((repo) => {
+                if (!repo || !repo.name) return;
+                const repoNameLower = repo.name.toLowerCase();
+                if (repoNameLower === 'alirezaevil81' || repoNameLower === 'alirezaevil81.github.io') return;
+
+                const category = repo.language || 'Open Source';
+                let imgSrc = '';
+                let isCustomImg = false;
+
+                if (repo.id === 825470024 || repoNameLower.includes('bilmakh')) {
+                    imgSrc = ASSET_BASE + 'assets/img/portfolio/bilmakh.webp';
+                    isCustomImg = true;
+                } else if (repo.id === 756756391 || repoNameLower.includes('freepik')) {
+                    imgSrc = ASSET_BASE + 'assets/img/portfolio/freepik-geter.webp';
+                    isCustomImg = true;
+                } else if (repo.id === 1047266466 || repoNameLower.includes('weblog')) {
+                    imgSrc = ASSET_BASE + 'assets/img/portfolio/weblog-plus.webp';
+                    isCustomImg = true;
+                } else if (repoNameLower === 'market-ir') {
+                    imgSrc = ASSET_BASE + 'assets/img/portfolio/market-ir.webp';
+                    isCustomImg = true;
+                } else if (repoNameLower === 'rasta') {
+                    imgSrc = ASSET_BASE + 'assets/img/portfolio/rasta.webp';
+                    isCustomImg = true;
+                } else if (repoNameLower === 'weather-pro') {
+                    imgSrc = ASSET_BASE + 'assets/img/portfolio/weather-pro.webp';
+                    isCustomImg = true;
+                } else if (repoNameLower === 'instagrapi-cli-bot') {
+                    imgSrc = ASSET_BASE + 'assets/img/portfolio/instagrapi-cli-bot.webp';
+                    isCustomImg = true;
+                }
+
+                let websiteUrl = null;
+                if (repo.homepage && typeof repo.homepage === 'string' && repo.homepage.trim() !== '') {
+                    let hp = repo.homepage.trim();
+                    if (!hp.startsWith('http://') && !hp.startsWith('https://')) {
+                        hp = 'https://' + hp;
+                    }
+                    hp = hp
+                        .replace(/^http:\/\//i, 'https://')
+                        .replace(/https?:\/\/alirezaevil81\.github\.io\/?/i, 'https://www.exxondev.ir/')
+                        .replace(/https?:\/\/exxondev\.ir\/?/i, 'https://www.exxondev.ir/');
+                    websiteUrl = hp;
+                } else if (repo.description) {
+                    const match = repo.description.match(/https?:\/\/[^\s]+/i);
+                    if (match) {
+                        websiteUrl = match[0]
+                            .replace(/^http:\/\//i, 'https://')
+                            .replace(/https?:\/\/alirezaevil81\.github\.io\/?/i, 'https://www.exxondev.ir/');
+                    }
+                }
+
+                const existingItem = this.portfolioItems.find(item => item.title.toLowerCase() === repoNameLower);
+                if (existingItem) {
+                    existingItem.stars = repo.stargazers_count;
+                    existingItem.forks = repo.forks_count;
+                    if (repo.html_url) existingItem.repoUrl = repo.html_url;
+                    if (websiteUrl && !existingItem.websiteUrl) {
+                        existingItem.websiteUrl = websiteUrl;
+                        existingItem.cardMode = 'live';
+                    }
+                } else {
+                    this.portfolioItems.push({
+                        imgSrc: imgSrc,
+                        isCustomImg: isCustomImg,
+                        websiteUrl: websiteUrl,
+                        cardMode: websiteUrl ? 'live' : 'image',
+                        iframeVisible: false,
+                        iframeLoaded: false,
+                        iframeTimedOut: false,
+                        title: repo.name,
+                        description: repo.description || 'Open-source repository on GitHub',
+                        link: websiteUrl || repo.html_url,
+                        repoUrl: repo.html_url,
+                        category: category,
+                        stars: repo.stargazers_count,
+                        forks: repo.forks_count,
+                        imgLoaded: false,
+                        imgError: !isCustomImg
+                    });
+                }
+            });
+            this.$nextTick(() => this.observePortfolioCards());
+        },
+
+        readGitHubCache() {
+            try {
+                const raw = localStorage.getItem('gh_portfolio_cache_v2');
+                if (!raw) return null;
+                const parsed = JSON.parse(raw);
+                return parsed && typeof parsed === 'object' ? parsed : null;
+            } catch (e) {
+                return null;
+            }
+        },
+
+        writeGitHubCache(payload) {
+            try {
+                localStorage.setItem('gh_portfolio_cache_v2', JSON.stringify(payload));
+            } catch (e) {}
+        },
+
+        applySocialAccounts(list) {
+            if (!Array.isArray(list) || list.length === 0) return;
+            this.socialAccounts = list.map(item => {
+                const meta = this.getSocialAccountMeta(item.provider, item.url);
+                return {
+                    provider: item.provider,
+                    url: item.url,
+                    title: meta.title,
+                    iconId: meta.iconId,
+                    hoverClass: meta.hoverClass
+                };
+            });
+        },
+
+        finishPreloader() {
+            this.loadingProgress = 100;
+            setTimeout(() => {
+                this.sitePreloaderActive = false;
+                this.isSyncing = false;
+            }, 220);
         },
 
         async init() {
-            // Apply initial language & direction
+            document.querySelectorAll('.ssr-fallback').forEach((el) => el.remove());
             this.applyLang();
-
-            // Apply initial theme & watch system color scheme preference
             this.applyTheme();
+
+            const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const hardDismissDelay = reducedMotion ? 120 : 850;
+            setTimeout(() => {
+                if (this.sitePreloaderActive) {
+                    this.finishPreloader();
+                }
+            }, hardDismissDelay);
+
             if (window.matchMedia) {
                 const mq = window.matchMedia('(prefers-color-scheme: dark)');
                 const onSchemeChange = () => {
-                    if (this.theme === 'system') {
-                        this.applyTheme();
-                        this.updateHeroBg();
-                        this.updatePortfolioImages();
-                    }
+                    if (this.theme === 'system') this.applyTheme();
                 };
                 if (typeof mq.addEventListener === 'function') {
                     mq.addEventListener('change', onSchemeChange);
@@ -1430,191 +1702,122 @@ const registerPortfolioApp = () => {
                 }
             }
 
-            // Set initial rounded avatar favicon from profile picture
-            this.updateCircularFavicon(this.user?.avatar_url || 'https://avatars.githubusercontent.com/u/60322583?v=4');
-
-            // Probe live websites immediately for pre-populated portfolio items
-            this.portfolioItems.forEach(item => {
-                if (item.websiteUrl) {
-                    this.probeLivePreview(item);
-                }
+            this.type();
+            this.initScrollReveal();
+            this.initSpotlight();
+            this.$nextTick(() => this.observePortfolioCards());
+            this.$watch('activeFilter', () => {
+                this.$nextTick(() => this.observePortfolioCards());
             });
 
-            // Initial Handshake step
-            this.loadingProgress = 35;
-            if (this.loadingLogs[0]) this.loadingLogs[0].done = true;
-
-            // Keep preloader snappy while remote GitHub data finishes hydrating
-            const finishPreloader = () => {
-                if (!this.isLoading) return;
-                this.loadingProgress = 100;
-                if (this.loadingLogs[2]) this.loadingLogs[2].done = true;
-                if (this.loadingLogs[3]) this.loadingLogs[3].done = true;
-                this.isLoading = false;
-                this.showHeroContent = true;
-                this.showAboutContent = true;
-                this.showStats = [true, true, true, true];
-                this.type();
-                this.initScrollReveal();
-
-                if (window.location.hash) {
-                    const section = document.querySelector(window.location.hash);
-                    if (section) setTimeout(() => { window.scrollTo({ top: section.offsetTop, behavior: 'smooth' }); }, 150);
+            if (window.location.hash) {
+                const section = document.querySelector(window.location.hash);
+                if (section) {
+                    setTimeout(() => {
+                        window.scrollTo({ top: Math.max(0, section.offsetTop - 76), behavior: 'smooth' });
+                    }, 120);
                 }
-            };
+            }
 
-            // Cap initial preloader lock at ~700ms max so first paint is never blocked by slow APIs
-            const fastPreloaderTimer = setTimeout(finishPreloader, 700);
+            const localAvatar = ASSET_BASE + 'assets/img/avatar.webp';
+            if (typeof window.requestIdleCallback === 'function') {
+                window.requestIdleCallback(() => this.updateCircularFavicon(localAvatar), { timeout: 1200 });
+            } else {
+                setTimeout(() => this.updateCircularFavicon(localAvatar), 350);
+            }
 
-            // Step 1: Fetch Image Assets, GitHub User Data & Social Accounts in parallel
-            try {
-                const [imageRes, userRes, socialRes] = await Promise.allSettled([
-                    fetch(ASSET_BASE + 'assets/data/images.json').then(res => res.ok ? res.json() : null),
-                    fetch('https://api.github.com/users/alirezaevil81').then(res => res.ok ? res.json() : null),
-                    fetch('https://api.github.com/users/alirezaevil81/social_accounts').then(res => res.ok ? res.json() : null)
-                ]);
+            const CACHE_TTL_MS = 30 * 60 * 1000;
+            const cached = this.readGitHubCache();
+            let cacheIsFresh = false;
+            let cachedUser = null;
+            let cachedSocial = null;
+            let cachedRepos = null;
 
-                if (imageRes.status === 'fulfilled' && imageRes.value) {
-                    this.imageAssets = imageRes.value;
-                    this.updateHeroBg();
-                    this.updatePortfolioImages();
-                }
-
-                if (userRes.status === 'fulfilled' && userRes.value && userRes.value.login) {
-                    this.user = Object.assign({}, this.user, userRes.value);
-                    if (this.user?.avatar_url) {
-                        this.updateCircularFavicon(this.user.avatar_url);
-                    }
-                }
-
-                if (socialRes.status === 'fulfilled' && Array.isArray(socialRes.value) && socialRes.value.length > 0) {
-                    this.socialAccounts = socialRes.value.map(item => {
-                        const meta = this.getSocialAccountMeta(item.provider, item.url);
-                        return {
-                            provider: item.provider,
-                            url: item.url,
-                            title: meta.title,
-                            icon: meta.icon,
-                            hoverClass: meta.hoverClass
-                        };
+            if (cached) {
+                if (cached.user && cached.user.login) {
+                    cachedUser = cached.user;
+                    this.user = Object.assign({}, this.user, cached.user, {
+                        avatar_url: cached.user.avatar_url || localAvatar
                     });
                 }
-            } catch (e) {
-                console.error("Initial data fetch error:", e);
-            }
-
-            this.loadingProgress = 75;
-            if (this.loadingLogs[1]) this.loadingLogs[1].done = true;
-
-            // Step 2: Fetch Repositories
-            try {
-                const repoRes = await fetch('https://api.github.com/users/alirezaevil81/repos?per_page=100&sort=updated');
-                if (repoRes.ok) {
-                    const repos = await repoRes.json();
-                    if (Array.isArray(repos)) {
-                        let nonCustomCount = 0;
-                        repos.forEach((repo) => {
-                            if (repo.name.toLowerCase() === 'alirezaevil81' || repo.name.toLowerCase() === 'alirezaevil81.github.io') return;
-
-                            let category = repo.language || 'Open Source';
-                            let imgSrc = '';
-                            let isCustomImg = false;
-
-                            const repoNameLower = repo.name.toLowerCase();
-                            if (repo.id === 825470024 || repoNameLower.includes('bilmakh')) {
-                                imgSrc = ASSET_BASE + 'assets/img/portfolio/bilmakh.webp';
-                                isCustomImg = true;
-                            } else if (repo.id === 756756391 || repoNameLower.includes('freepik')) {
-                                imgSrc = ASSET_BASE + 'assets/img/portfolio/freepik-geter.webp';
-                                isCustomImg = true;
-                            } else if (repo.id === 1047266466 || repoNameLower.includes('weblog')) {
-                                imgSrc = ASSET_BASE + 'assets/img/portfolio/weblog-plus.webp';
-                                isCustomImg = true;
-                            } else {
-                                isCustomImg = false;
-                                const placeholders = this.getThemeImages('placeholderImgs');
-                                const fallbackList = placeholders.length > 0 ? placeholders : ['https://github.blog/wp-content/uploads/2025/03/github_logo_invertocat_dark_3.png?w=1024'];
-                                imgSrc = fallbackList[nonCustomCount % fallbackList.length];
-                            }
-
-                            let websiteUrl = null;
-                            if (repo.homepage && typeof repo.homepage === 'string' && repo.homepage.trim() !== '') {
-                                let hp = repo.homepage.trim();
-                                if (!hp.startsWith('http://') && !hp.startsWith('https://')) {
-                                    hp = 'https://' + hp;
-                                }
-                                hp = hp.replace(/^http:\/\//i, 'https://');
-                                hp = hp.replace(/https?:\/\/alirezaevil81\.github\.io\/?/i, 'https://www.exxondev.ir/');
-                                hp = hp.replace(/https?:\/\/exxondev\.ir\/?/i, 'https://www.exxondev.ir/');
-                                websiteUrl = hp;
-                            } else if (repo.description) {
-                                const match = repo.description.match(/https?:\/\/[^\s]+/i);
-                                if (match) {
-                                    websiteUrl = match[0]
-                                        .replace(/^http:\/\//i, 'https://')
-                                        .replace(/https?:\/\/alirezaevil81\.github\.io\/?/i, 'https://www.exxondev.ir/');
-                                }
-                            }
-
-                            const existingItem = this.portfolioItems.find(item => item.title.toLowerCase() === repo.name.toLowerCase());
-                            if (existingItem) {
-                                existingItem.stars = repo.stargazers_count;
-                                existingItem.forks = repo.forks_count;
-                                if (repo.html_url) existingItem.repoUrl = repo.html_url;
-                                if (websiteUrl && !existingItem.websiteUrl) {
-                                    existingItem.websiteUrl = websiteUrl;
-                                    this.probeLivePreview(existingItem);
-                                }
-                            } else {
-                                const newItem = {
-                                    imgSrc: imgSrc,
-                                    isCustomImg: isCustomImg,
-                                    placeholderIndex: isCustomImg ? undefined : nonCustomCount,
-                                    websiteUrl: websiteUrl,
-                                    canEmbedLive: false,
-                                    title: repo.name,
-                                    description: repo.description || 'Open-source repository on GitHub',
-                                    link: websiteUrl || repo.html_url,
-                                    repoUrl: repo.html_url,
-                                    category: category,
-                                    stars: repo.stargazers_count,
-                                    forks: repo.forks_count,
-                                    imgLoaded: false,
-                                    imgError: false,
-                                    iframeLoaded: false
-                                };
-                                if (!isCustomImg) nonCustomCount++;
-                                this.portfolioItems.push(newItem);
-                                if (newItem.websiteUrl) {
-                                    this.probeLivePreview(newItem);
-                                }
-                            }
-                        });
-                        this.updatePortfolioImages();
-                    }
+                if (Array.isArray(cached.socialAccounts) && cached.socialAccounts.length > 0) {
+                    cachedSocial = cached.socialAccounts;
+                    this.applySocialAccounts(cached.socialAccounts);
                 }
-            } catch (e) {
-                console.error("Repos fetch error:", e);
+                if (Array.isArray(cached.repos) && cached.repos.length > 0) {
+                    cachedRepos = cached.repos;
+                    this.mergeRepos(cached.repos);
+                }
+                if (cached.timestamp && (Date.now() - cached.timestamp) < CACHE_TTL_MS && cachedUser && cachedRepos) {
+                    cacheIsFresh = true;
+                }
             }
 
-            clearTimeout(fastPreloaderTimer);
-            this.loadingProgress = 100;
-            setTimeout(finishPreloader, 180);
+            if (cacheIsFresh) {
+                this.loadingProgress = 85;
+                setTimeout(() => this.finishPreloader(), reducedMotion ? 40 : 280);
+                return;
+            }
+
+            this.loadingProgress = 64;
+
+            try {
+                const [userRes, socialRes, repoRes] = await Promise.allSettled([
+                    fetch('https://api.github.com/users/alirezaevil81').then(res => res.ok ? res.json() : null),
+                    fetch('https://api.github.com/users/alirezaevil81/social_accounts').then(res => res.ok ? res.json() : null),
+                    fetch('https://api.github.com/users/alirezaevil81/repos?per_page=100&sort=updated').then(res => res.ok ? res.json() : null)
+                ]);
+
+                let nextUser = cachedUser;
+                if (userRes.status === 'fulfilled' && userRes.value && userRes.value.login) {
+                    nextUser = userRes.value;
+                    this.user = Object.assign({}, this.user, userRes.value);
+                }
+
+                let nextSocial = cachedSocial;
+                if (socialRes.status === 'fulfilled' && Array.isArray(socialRes.value) && socialRes.value.length > 0) {
+                    nextSocial = socialRes.value;
+                    this.applySocialAccounts(socialRes.value);
+                }
+
+                let nextRepos = cachedRepos;
+                if (repoRes.status === 'fulfilled' && Array.isArray(repoRes.value)) {
+                    nextRepos = repoRes.value.map(r => ({
+                        id: r.id,
+                        name: r.name,
+                        language: r.language,
+                        homepage: r.homepage,
+                        description: r.description,
+                        html_url: r.html_url,
+                        stargazers_count: r.stargazers_count,
+                        forks_count: r.forks_count
+                    }));
+                    this.mergeRepos(nextRepos);
+                }
+
+                this.writeGitHubCache({
+                    timestamp: Date.now(),
+                    user: nextUser,
+                    socialAccounts: nextSocial,
+                    repos: nextRepos
+                });
+            } catch (e) {
+                console.warn('Background GitHub sync warning:', e);
+            } finally {
+                this.finishPreloader();
+            }
         },
 
         handleScroll() {
             const scrollY = window.scrollY || document.documentElement.scrollTop;
-            this.showScrollTop = scrollY > 120;
+            this.showScrollTop = scrollY > 140;
             const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-            if (docHeight > 0) {
-                this.scrollProgress = Math.min(100, Math.max(0, Math.round((scrollY / docHeight) * 100)));
-            } else {
-                this.scrollProgress = 0;
-            }
+            this.scrollProgress = docHeight > 0
+                ? Math.min(100, Math.max(0, Math.round((scrollY / docHeight) * 100)))
+                : 0;
 
-            // Active section scroll spy
             const sections = ['faq', 'portfolio', 'resume', 'skill', 'about', 'hero'];
-            const scrollPosition = scrollY + 240;
+            const scrollPosition = scrollY + 220;
             for (const id of sections) {
                 const el = document.getElementById(id);
                 if (el && el.offsetTop <= scrollPosition) {
@@ -1631,20 +1834,20 @@ const registerPortfolioApp = () => {
         type() {
             if (!this.typedStrings || this.typedStrings.length === 0) return;
             if (this.stringIndex >= this.typedStrings.length) this.stringIndex = 0;
-            let current = this.typedStrings[this.stringIndex];
-            this.typedText = this.isDeleting 
-                ? current.substring(0, this.typedText.length - 1) 
+            const current = this.typedStrings[this.stringIndex];
+            this.typedText = this.isDeleting
+                ? current.substring(0, this.typedText.length - 1)
                 : current.substring(0, this.typedText.length + 1);
 
-            let speed = this.isDeleting ? 50 : 100;
+            let speed = this.isDeleting ? 45 : 90;
 
             if (!this.isDeleting && this.typedText === current) {
-                speed = 2000;
+                speed = 1900;
                 this.isDeleting = true;
             } else if (this.isDeleting && this.typedText === '') {
                 this.isDeleting = false;
                 this.stringIndex = (this.stringIndex + 1) % this.typedStrings.length;
-                speed = 500;
+                speed = 420;
             }
             if (this.typeTimeout) clearTimeout(this.typeTimeout);
             this.typeTimeout = setTimeout(() => this.type(), speed);
@@ -1665,7 +1868,7 @@ const registerPortfolioApp = () => {
             img.crossOrigin = 'anonymous';
             img.onload = () => {
                 try {
-                    const size = 192; // Full crisp resolution, not downscaled
+                    const size = 192;
                     const canvas = document.createElement('canvas');
                     canvas.width = size;
                     canvas.height = size;
@@ -1676,9 +1879,7 @@ const registerPortfolioApp = () => {
                     ctx.imageSmoothingQuality = 'high';
                     ctx.clearRect(0, 0, size, size);
 
-                    // Rounded corner radius: standard sleek app-icon curvature (~20%), edge-to-edge with 0 padding
-                    const cornerRadius = Math.round(size * 0.20); // ~38px
-
+                    const cornerRadius = Math.round(size * 0.20);
                     const drawRoundedRect = (context, x, y, width, height, r) => {
                         if (typeof context.roundRect === 'function') {
                             context.beginPath();
@@ -1699,39 +1900,22 @@ const registerPortfolioApp = () => {
                         }
                     };
 
-                    // 1. Clip full-size rounded rectangle with ZERO padding (starts at 0,0 and fills size x size)
                     ctx.save();
                     drawRoundedRect(ctx, 0, 0, size, size, cornerRadius);
                     ctx.clip();
-
-                    // 2. Draw image filling 100% of the canvas with zero padding
                     ctx.drawImage(img, 0, 0, size, size);
                     ctx.restore();
 
-                    // 3. Subtle anti-aliased perimeter ring for crisp visibility against dark or light browser tabs
                     drawRoundedRect(ctx, 0.75, 0.75, size - 1.5, size - 1.5, cornerRadius);
                     ctx.lineWidth = 1.5;
                     ctx.strokeStyle = 'rgba(37, 99, 235, 0.75)';
                     ctx.stroke();
 
                     const faviconDataUrl = canvas.toDataURL('image/png');
-                    const iconLinks = document.querySelectorAll("link[rel*='icon']");
-                    iconLinks.forEach(link => {
+                    document.querySelectorAll("link[rel*='icon']").forEach(link => {
                         link.href = faviconDataUrl;
                     });
-                } catch (e) {
-                    console.warn("Canvas favicon generation fallback:", e);
-                    const iconLinks = document.querySelectorAll("link[rel*='icon']");
-                    iconLinks.forEach(link => {
-                        link.href = avatarUrl;
-                    });
-                }
-            };
-            img.onerror = () => {
-                const iconLinks = document.querySelectorAll("link[rel*='icon']");
-                iconLinks.forEach(link => {
-                    link.href = avatarUrl;
-                });
+                } catch (e) {}
             };
             img.src = avatarUrl;
         },

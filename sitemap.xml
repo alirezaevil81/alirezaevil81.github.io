@@ -1,49 +1,59 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+        xmlns:xhtml="http://www.w3.org/1999/xhtml"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://www.exxondev.ir/</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
-    <xhtml:link rel="alternate" hreflang="fa" href="https://www.exxondev.ir/fa/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.exxondev.ir/en/" />
+    <xhtml:link rel="alternate" hreflang="fa" href="https://www.exxondev.ir/?lang=fa" />
+    <xhtml:link rel="alternate" hreflang="fa-IR" href="https://www.exxondev.ir/?lang=fa" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.exxondev.ir/?lang=en" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.exxondev.ir/" />
-  </url>
-  <url>
-    <loc>https://www.exxondev.ir/fa/</loc>
-    <lastmod>2026-11-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.95</priority>
-    <xhtml:link rel="alternate" hreflang="fa" href="https://www.exxondev.ir/fa/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.exxondev.ir/en/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.exxondev.ir/" />
-  </url>
-  <url>
-    <loc>https://www.exxondev.ir/en/</loc>
-    <lastmod>2026-11-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.95</priority>
-    <xhtml:link rel="alternate" hreflang="fa" href="https://www.exxondev.ir/fa/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.exxondev.ir/en/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.exxondev.ir/" />
+    <image:image>
+      <image:loc>https://www.exxondev.ir/assets/img/avatar.webp</image:loc>
+      <image:title>علیرضا هرجی - طراح سایت، متخصص وردپرس و برنامه‌نویس بک‌اند | Alireza Haraji</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.exxondev.ir/assets/img/portfolio/azadpc.webp</image:loc>
+      <image:title>آزاد پی‌سی - طراحی فروشگاه اینترنتی قطعات کامپیوتر و گیمینگ توسط علیرضا هرجی</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.exxondev.ir/assets/img/portfolio/compressorsepah.webp</image:loc>
+      <image:title>کمپرسور سپاه - طراحی فروشگاه اینترنتی صنعتی وردپرس توسط علیرضا هرجی</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.exxondev.ir/assets/img/portfolio/market-ir.webp</image:loc>
+      <image:title>Market-IR - داشبورد لحظه‌ای قیمت طلا، سکه و ارز اثر علیرضا هرجی</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.exxondev.ir/assets/img/portfolio/rasta.webp</image:loc>
+      <image:title>Rasta - وب‌اپلیکیشن رستا اثر علیرضا هرجی</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.exxondev.ir/assets/img/portfolio/weather-pro.webp</image:loc>
+      <image:title>Weather-Pro - سامانه پیش‌بینی آب‌وهوا اثر علیرضا هرجی</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.exxondev.ir/?lang=fa</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="fa" href="https://www.exxondev.ir/fa/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.exxondev.ir/en/" />
+    <priority>0.95</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://www.exxondev.ir/?lang=fa" />
+    <xhtml:link rel="alternate" hreflang="fa-IR" href="https://www.exxondev.ir/?lang=fa" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.exxondev.ir/?lang=en" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.exxondev.ir/" />
   </url>
   <url>
     <loc>https://www.exxondev.ir/?lang=en</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="fa" href="https://www.exxondev.ir/fa/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.exxondev.ir/en/" />
+    <priority>0.95</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://www.exxondev.ir/?lang=fa" />
+    <xhtml:link rel="alternate" hreflang="fa-IR" href="https://www.exxondev.ir/?lang=fa" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.exxondev.ir/?lang=en" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.exxondev.ir/" />
   </url>
 </urlset>

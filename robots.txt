@@ -1,11 +1,21 @@
 User-agent: *
 Allow: /
 
+# Traditional Search Engines (SEO)
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
 # AI & Generative Search Crawlers (GEO)
 User-agent: GPTBot
 Allow: /
 
 User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
 Allow: /
 
 User-agent: Google-Extended

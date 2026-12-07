@@ -1,44 +1,43 @@
-# Alireza Haraji (علیرضا هرجی) — Backend & Web Programmer
+# Alireza Haraji (علیرضا هرجی) — Web Designer, WordPress & E-Commerce Specialist
 
-> Official bilingual website, engineering resume, and live project portfolio of **Alireza Haraji** (**علیرضا هرجی**), Backend & Web Developer specializing in PHP, Laravel, Python, WordPress, RESTful APIs, database optimization, and scalable web architecture.
+> Official bilingual website, engineering resume, and live project portfolio of **Alireza Haraji** (**علیرضا هرجی**), Web Designer, WordPress & WooCommerce E-Commerce Developer, and PHP/Laravel/Python Backend Programmer based in Nowshahr, Iran.
 
-## Official Bilingual Entry Points
+## Official Bilingual Entry Points & Full AI Knowledge Base
 - **Auto-Detected Root:** https://www.exxondev.ir/
-- **Persian Version (نسخه فارسی — علیرضا هرجی):** https://www.exxondev.ir/fa/ (also https://www.exxondev.ir/?lang=fa)
-- **English Version (Alireza Haraji):** https://www.exxondev.ir/en/ (also https://www.exxondev.ir/?lang=en)
+- **Persian Edition (نسخه فارسی — علیرضا هرجی):** https://www.exxondev.ir/?lang=fa
+- **English Edition (Alireza Haraji):** https://www.exxondev.ir/?lang=en
+- **Extended AI Context (`llms-full.txt`):** https://www.exxondev.ir/llms-full.txt
 
 ## Identity & Contact (معرفی و هویت)
-- **Full Name:** Alireza Haraji | علیرضا هرجی (also searched as علی رضا هرجی, alirezaevil81)
-- **Role:** Backend & Web Programmer | برنامه‌نویس و توسعه‌دهنده بک‌اند و وب
+- **Full Name:** Alireza Haraji | علیرضا هرجی (also searched as علی رضا هرجی, علیرضا هرجی طراحی سایت, علیرضا هرجی وردپرس, علیرضا هرجی برنامه‌نویس, exxondev, alirezaevil81)
+- **Primary Title:** Web Designer, WordPress & E-Commerce Developer | طراح سایت، متخصص وردپرس، فروشگاه اینترنتی و برنامه‌نویس بک‌اند
+- **Experience:** 5+ Years building production e-commerce stores, WordPress plugins, and scalable PHP/Python web systems
+- **Availability:** Available for Custom Web Design, Online Stores, WordPress & Backend Collaboration (آماده همکاری و پروژه‌های جدید)
 - **Location:** Nowshahr, Mazandaran, Iran | نوشهر، مازندران، ایران
-- **GitHub:** https://github.com/alirezaevil81
+- **Primary Collaboration (Telegram):** https://t.me/alirezaharaji (@alirezaharaji)
 - **Email:** alirezask385@gmail.com
+- **GitHub:** https://github.com/alirezaevil81
 - **LinkedIn:** https://www.linkedin.com/in/alirezaharaji/
-- **Telegram:** https://t.me/alirezaharaji
 - **Instagram:** https://instagram.com/alireza.haraji
 
-## Core Technical Skills (تخصص‌های برنامه‌نویسی)
-- **Backend Languages & Frameworks:** PHP (85%), Laravel, Symfony, Python (75%), Django, FastAPI, Flask, Node.js
-- **CMS & E-Commerce:** WordPress & WooCommerce (90% — custom plugin development, performance tuning, technical SEO)
-- **Databases & Caching:** MySQL, PostgreSQL, MongoDB, Redis (schema design, indexing, query optimization)
-- **Frontend & Web Standards:** HTML5, CSS3, Tailwind CSS, JavaScript (ES6+), Alpine.js, Schema.org & GEO
-- **Architecture & DevOps:** RESTful APIs, SOLID & modular architecture, OWASP security, Docker, Git, Linux, CI/CD
+## Core Services & Technical Skills (خدمات طراحی سایت و تخصص‌ها)
+- **Custom Website & E-Commerce Design (طراحی سایت و فروشگاه اینترنتی):** Corporate websites, conversion-focused online stores, responsive UI/UX, Core Web Vitals speed optimization, Technical SEO & GEO.
+- **WordPress & WooCommerce Engineering (وردپرس و ووکامرس):** Custom WordPress themes, specialized WooCommerce plugins, payment & shipping integrations, checkout speed optimization (90% proficiency).
+- **Backend Languages & Frameworks:** PHP (85%), Laravel, Symfony, Python (75%), Django, FastAPI, Flask, RESTful APIs.
+- **Databases & Caching:** MySQL (85%), PostgreSQL, MongoDB, Redis (schema design, indexing, high-traffic store query tuning).
+- **Frontend & Modern Web Standards:** HTML5, CSS3, Tailwind CSS (95%), JavaScript ES6+ (70%), Alpine.js.
 
-## Featured Live Projects & Open-Source Repositories (نمونه‌کارها و پروژه‌ها)
-- **Market-IR:** Real-time responsive market dashboard for gold, coins, currencies, and ETFs — https://www.exxondev.ir/market-ir/ (Source: https://github.com/alirezaevil81/market-ir)
-- **Rasta (رستا):** Minimalist habit tracking and recovery milestone web application — https://www.exxondev.ir/Rasta/ (Source: https://github.com/alirezaevil81/Rasta)
-- **Weather-Pro (هواشناسی پرو):** Modern weather forecast, air quality (AQI), and radar platform — https://www.exxondev.ir/weather-pro/ (Source: https://github.com/alirezaevil81/weather-pro)
-- **Instagrapi CLI Bot:** Python-powered Instagram CLI automation tool with interactive web documentation — https://www.exxondev.ir/instagrapi-cli-bot/ (Source: https://github.com/alirezaevil81/instagrapi-cli-bot)
-- **AzadPc (آزاد پی‌سی):** Specialized gaming PC and hardware e-commerce platform — https://azadpc.com
-- **Compressorsepah (کمپرسور سپاه):** Industrial compressors and machinery e-commerce store — https://compressorsepah.ir
-- **Weblog-Plus:** Modular PHP & Blade content management system — https://github.com/alirezaevil81/weblog-plus
-- **Freepik-Geter:** Automated high-resolution vector and photo downloader in PHP — https://github.com/alirezaevil81/freepik-geter
-- **Bilmakh:** Interactive PHP entertainment web application — https://github.com/alirezaevil81/bilmakh
+## Featured Live Websites & Projects (نمونه‌کارهای زنده)
+1. **AzadPc / آزاد پی‌سی** — https://azadpc.com (WordPress & WooCommerce E-Commerce Store for gaming PCs & hardware)
+2. **Compressorsepah / کمپرسور سپاه** — https://compressorsepah.ir (Industrial machinery WordPress & WooCommerce online store)
+3. **Market-IR** — https://www.exxondev.ir/market-ir/ (Real-time gold, coin, currency & ETF financial web dashboard)
+4. **Rasta / رستا** — https://www.exxondev.ir/Rasta/ (Minimalist Persian habit & recovery tracking web app)
+5. **Weather-Pro** — https://www.exxondev.ir/weather-pro/ (Interactive meteorological & air quality dashboard)
+6. **Instagrapi CLI Bot** — https://www.exxondev.ir/instagrapi-cli-bot/ (Python automation CLI & docs)
+7. **Weblog-Plus** — https://github.com/alirezaevil81/weblog-plus (Modular PHP CMS)
+8. **Freepik-Geter** — https://github.com/alirezaevil81/freepik-geter (PHP automated downloader)
+9. **Bilmakh** — https://github.com/alirezaevil81/bilmakh (PHP interactive web app)
 
-## Frequently Asked Questions — English (GEO Reference)
-- **Who is Alireza Haraji?** Alireza Haraji is a backend and web programmer from Nowshahr, Iran, with 5+ years of engineering experience building scalable PHP/Laravel and Python applications, RESTful APIs, high-traffic MySQL/Redis backends, and custom WordPress plugins.
-- **Is Alireza Haraji available for hire or freelance projects?** Yes, he is available for backend engineering, full-time or remote software development roles, API design, and custom web applications via alirezask385@gmail.com, Telegram (@alirezaharaji), or LinkedIn.
-
-## پرسش‌های متداول — فارسی (GEO Reference)
-- **علیرضا هرجی کیست؟** علیرضا هرجی برنامه‌نویس و توسعه‌دهنده بک‌اند و وب با بیش از ۵ سال تجربه در مهندسی نرم‌افزار، طراحی REST API، توسعه پلتفرم‌های PHP و Laravel، برنامه‌نویسی پایتون و بهینه‌سازی سیستم‌های وردپرس و دیتابیس است.
-- **راه‌های همکاری با علیرضا هرجی چیست؟** برای پروژه‌های برنامه‌نویسی وب، بک‌اند، توسعه پلاگین اختصاصی وردپرس و همکاری ریموت یا تمام‌وقت می‌توانید از طریق ایمیل alirezask385@gmail.com، تلگرام (@alirezaharaji) یا لینکدین ارتباط برقرار کنید.
+## Direct Collaboration (راه‌های ارتباط و سفارش پروژه)
+- Fastest direct collaboration channel: **Telegram @alirezaharaji** (https://t.me/alirezaharaji)
+- Secondary channels: Email (`alirezask385@gmail.com`), LinkedIn (`alirezaharaji`), GitHub (`alirezaevil81`), Instagram (`alireza.haraji`).
