@@ -1,0 +1,20 @@
+{
+  "name": "علیرضا هرجی | Alireza Haraji",
+  "short_name": "Alireza Haraji",
+  "description": "طراح سایت، متخصص وردپرس و فروشگاه اینترنتی و برنامه‌نویس بک‌اند — وب‌سایت و رزومه رسمی علیرضا هرجی",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#020617",
+  "lang": "fa",
+  "dir": "rtl",
+  "icons": [
+    {
+      "src": "/assets/img/avatar.webp",
+      "sizes": "240x240",
+      "type": "image/webp",
+      "purpose": "any"
+    }
+  ]
+}

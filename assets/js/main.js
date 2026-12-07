@@ -1761,11 +1761,22 @@ const registerPortfolioApp = () => {
 
             this.loadingProgress = 64;
 
+            const fetchJsonWithTimeout = (url, timeoutMs = 4500) => {
+                if (typeof AbortController === 'undefined') {
+                    return fetch(url).then(res => (res.ok ? res.json() : null));
+                }
+                const controller = new AbortController();
+                const timer = setTimeout(() => controller.abort(), timeoutMs);
+                return fetch(url, { signal: controller.signal })
+                    .then(res => (res.ok ? res.json() : null))
+                    .finally(() => clearTimeout(timer));
+            };
+
             try {
                 const [userRes, socialRes, repoRes] = await Promise.allSettled([
-                    fetch('https://api.github.com/users/alirezaevil81').then(res => res.ok ? res.json() : null),
-                    fetch('https://api.github.com/users/alirezaevil81/social_accounts').then(res => res.ok ? res.json() : null),
-                    fetch('https://api.github.com/users/alirezaevil81/repos?per_page=100&sort=updated').then(res => res.ok ? res.json() : null)
+                    fetchJsonWithTimeout('https://api.github.com/users/alirezaevil81'),
+                    fetchJsonWithTimeout('https://api.github.com/users/alirezaevil81/social_accounts'),
+                    fetchJsonWithTimeout('https://api.github.com/users/alirezaevil81/repos?per_page=100&sort=updated')
                 ]);
 
                 let nextUser = cachedUser;
@@ -1802,7 +1813,7 @@ const registerPortfolioApp = () => {
                     repos: nextRepos
                 });
             } catch (e) {
-                console.warn('Background GitHub sync warning:', e);
+                // Silent fallback to local portfolio data and cached GitHub metrics
             } finally {
                 this.finishPreloader();
             }
