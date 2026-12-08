@@ -4,7 +4,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://www.exxondev.ir/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="fa" href="https://www.exxondev.ir/?lang=fa" />
@@ -35,10 +35,26 @@
       <image:loc>https://www.exxondev.ir/assets/img/portfolio/weather-pro.webp</image:loc>
       <image:title>Weather-Pro - سامانه پیش‌بینی آب‌وهوا اثر علیرضا هرجی</image:title>
     </image:image>
+    <image:image>
+      <image:loc>https://www.exxondev.ir/assets/img/portfolio/instagrapi-cli-bot.webp</image:loc>
+      <image:title>Instagrapi CLI Bot - ربات و ابزار اتوماسیون پایتون اثر علیرضا هرجی</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.exxondev.ir/assets/img/portfolio/weblog-plus.webp</image:loc>
+      <image:title>Weblog-Plus - سیستم مدیریت محتوای ماژولار PHP اثر علیرضا هرجی</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.exxondev.ir/assets/img/portfolio/freepik-geter.webp</image:loc>
+      <image:title>Freepik-Geter - ابزار دریافت خودکار فایل‌های گرافیکی اثر علیرضا هرجی</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.exxondev.ir/assets/img/portfolio/bilmakh.webp</image:loc>
+      <image:title>Bilmakh - وب‌اپلیکیشن تعاملی سرگرمی PHP اثر علیرضا هرجی</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.exxondev.ir/?lang=fa</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
     <xhtml:link rel="alternate" hreflang="fa" href="https://www.exxondev.ir/?lang=fa" />
@@ -48,7 +64,7 @@
   </url>
   <url>
     <loc>https://www.exxondev.ir/?lang=en</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
     <xhtml:link rel="alternate" hreflang="fa" href="https://www.exxondev.ir/?lang=fa" />

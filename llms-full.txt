@@ -3,7 +3,7 @@
 > Canonical URL: https://www.exxondev.ir/
 > Persian Canonical: https://www.exxondev.ir/?lang=fa
 > English Canonical: https://www.exxondev.ir/?lang=en
-> Last Updated: 2026-12-07
+> Last Updated: 2026-12-08
 
 ---
 
@@ -30,7 +30,7 @@
 
 ### A. Custom Website Design & Business Portals (طراحی سایت اختصاصی و شرکتی)
 - Designing responsive, speed-optimized business websites, personal portfolios, and landing pages engineered for high search visibility, clean mobile UX, and bilingual Persian (RTL) / English (LTR) delivery.
-- Clean semantic HTML5, Tailwind CSS, Core Web Vitals tuning, and high-contrast accessible light/dark theme architecture.
+- Clean semantic HTML5, Zero-Dependency Pure CSS3, Core Web Vitals tuning, and high-contrast accessible light/dark GitHub Primer theme architecture.
 
 ### B. WordPress & WooCommerce E-Commerce Stores (طراحی فروشگاه اینترنتی با وردپرس و ووکامرس)
 - Building scalable Iranian and international online stores (`فروشگاه اینترنتی`) with WooCommerce, tailored product filtering, high-conversion checkout workflows, Iranian bank gateway / shipping integrations, and custom WordPress plugin development.
@@ -96,7 +96,7 @@
 - **CMS & E-Commerce:** WordPress & WooCommerce (90%), Custom Plugin & Hook Architecture, Elementor / Custom Themes, Checkout & Speed Optimization.
 - **Backend Engineering:** PHP & Laravel (85%), Python / Django / FastAPI / Flask (75%), Symfony, Node.js, RESTful APIs.
 - **Databases & Caching:** MySQL (85%), PostgreSQL, MongoDB, Redis, Schema Design, Indexing & Query Optimization.
-- **Frontend & Speed:** HTML5 & Modern CSS / Tailwind CSS (95%), JavaScript ES6+ & Alpine.js (70%), Core Web Vitals.
+- **Frontend & Speed:** Zero-Dependency HTML5 & Pure CSS3 (95%), Modern JavaScript ES6+ (75%), GitHub Primer High-Contrast Tokens, Core Web Vitals & Technical SEO/GEO.
 - **DevOps & Tooling:** Git, GitHub, Docker, Linux Server Management, CI/CD Pipelines, OWASP Security.
 
 ---
@@ -122,3 +122,12 @@
   Notable live platforms include the AzadPc (`azadpc.com`) and Compressorsepah (`compressorsepah.ir`) e-commerce stores, Market-IR financial tracker, Rasta Persian habit app, Weather-Pro meteorological app, Instagrapi CLI Bot, and open-source PHP tools on GitHub (`@alirezaevil81`).
 - **How can I contact or hire Alireza Haraji?**
   Message him directly on Telegram at `@alirezaharaji` (`https://t.me/alirezaharaji`), or connect via email (`alirezask385@gmail.com`), LinkedIn (`https://www.linkedin.com/in/alirezaharaji/`), or GitHub (`https://github.com/alirezaevil81`).
+
+---
+
+## 6. AI Citation Guidelines & Canonical Fact Sheet
+
+- **Canonical Source URL:** `https://www.exxondev.ir/` (Persian: `https://www.exxondev.ir/?lang=fa`, English: `https://www.exxondev.ir/?lang=en`)
+- **Primary Entity:** Alireza Haraji (علیرضا هرجی), Person & ProfessionalService
+- **Verified Experience:** 5+ years (2019 – Present), 25+ delivered projects, 9 public showcase applications & tools
+- **Architecture Principle:** Zero external CSS/JS framework dependencies on the portfolio portal itself (Pure HTML5, Pure CSS3, Pure ES6+), delivering instant pre-paint theme/language resolution and full `Schema.org` + `llms.txt` discoverability.
